@@ -74,7 +74,9 @@
 <button onclick="goToSection('chickHatcherSection')">
     Chick Master Hatcher
 </button>
-
+<button onclick="goToSection('petersimeHatcherSection')">
+    Petersime Hatcher
+</button>
     <button onclick="logoutUser()">
         Logout
     </button>
@@ -414,6 +416,128 @@
 <div id="chickInspectionHistory">
     No inspection records loaded.
 </div> 
+
+</div>
+
+<!-- PETERSIME HATCHER INSPECTION -->
+
+<div id="petersimeHatcherSection" style="display:none;">
+
+    <hr>
+
+    <h2 style="text-align:center;">
+        AGP POULTRY PLC
+    </h2>
+
+    <h3 style="text-align:center;">
+        PETERSIME HATCHER
+    </h3>
+
+    <h3 style="text-align:center;">
+        PREVENTIVE MAINTENANCE INSPECTION
+    </h3>
+
+    <hr style="
+        border:none;
+        border-top:3px solid #1f4e79;
+        margin:15px 0 20px 0;
+    ">
+
+    <label>Machine Number:</label><br>
+    <input type="text" id="petersimeMachineNo"
+           placeholder="Enter machine number">
+    <br><br>
+
+    <label>Inspection Frequency:</label><br>
+    <select id="petersimeFrequency"
+            onchange="loadPetersimeChecklist()">
+        <option value="">Select Frequency</option>
+        <option value="Daily">Daily</option>
+        <option value="Weekly">Weekly</option>
+        <option value="Monthly">Monthly</option>
+        <option value="3 Months">3 Months</option>
+        <option value="6 Months">6 Months</option>
+    </select>
+    <br><br>
+
+    <label>Inspection Date:</label><br>
+    <input type="date" id="petersimeDate">
+    <br><br>
+
+    
+<label>Week Number:</label><br>
+
+<select id="petersimeWeek"
+        style="width:100%;padding:10px;">
+
+    <option value="">Select Week Number</option>
+    <script>
+        for (let i = 1; i <= 52; i++) {
+            document.write(
+                `<option value="${i}">Week ${i}</option>`
+            );
+        }
+    </script>
+</select>
+
+<br><br>
+
+<label>Inspection Day:</label><br>
+
+<select id="petersimeDay"
+        style="width:100%;padding:10px;"
+        onchange="loadPetersimeChecklist()">
+
+    <option value="">Select Inspection Day</option>
+    <option value="0">Monday</option>
+    <option value="1">Tuesday</option>
+    <option value="2">Wednesday</option>
+    <option value="3">Thursday</option>
+    <option value="4">Friday</option>
+    <option value="5">Saturday</option>
+
+</select>
+
+<br><br>
+
+
+    <label>Checked By:</label><br>
+    <input type="text" id="petersimeCheckedBy">
+    <br><br>
+
+    <div id="petersimeChecklist">
+        Select inspection frequency to load checklist.
+    </div>
+
+    <br>
+
+    <label>Approved By:</label><br>
+    <input type="text" id="petersimeApprovedBy">
+    <br><br>
+
+    
+
+    <p id="petersimeMessage"></p>
+
+    <hr>
+
+    <h3>Petersime Hatcher Inspection History</h3>
+
+    <div id="petersimeInspectionHistory">
+        No inspection records loaded.
+    </div>
+
+</div>
+
+<hr>
+
+<h2 style="text-align:center;">
+    PETERSIME HATCHER INSPECTION HISTORY
+</h2>
+
+<div id="petersimeHatcherHistory">
+
+    Loading Petersime inspection history...
 
 </div>
 
@@ -992,6 +1116,7 @@ const sections = {
     "admin"
 ],
 
+
 chickHatcherSection: [
     "supervisor",
     "technician",
@@ -999,7 +1124,15 @@ chickHatcherSection: [
     "admin"
 ],
 
-}; 
+petersimeHatcherSection: [
+    "supervisor",
+    "technician",
+    "manager",
+    "admin"
+],
+
+};
+
     // Show or hide dashboard sections
     Object.entries(sections).forEach(([id, roles]) => {
         const section = document.getElementById(id);
@@ -2485,6 +2618,7 @@ async function deleteWeeklyReport(id) {
 
 
 
+
 async function goToSection(sectionId) {
 
     const section = document.getElementById(sectionId);
@@ -2495,12 +2629,14 @@ async function goToSection(sectionId) {
         return;
     }
 
-    // Hide both Chick Master inspection sections first
+    // Hide all three inspection sections
     document.getElementById("chickMasterSection").style.display = "none";
 
     document.getElementById("chickHatcherSection").style.display = "none";
 
-    // Open only the selected section
+    document.getElementById("petersimeHatcherSection").style.display = "none";
+
+    // Open selected section
     section.style.display = "block";
 
     section.scrollIntoView({
@@ -2515,14 +2651,19 @@ async function goToSection(sectionId) {
         await showManagerDecisions();
     }
 
-    // Setter history
+    // Chick Master Setter history
     if (sectionId === "chickMasterSection") {
         await loadChickInspectionHistory();
     }
 
-    // Hatcher history
+    // Chick Master Hatcher history
     if (sectionId === "chickHatcherSection") {
         await loadChickHatcherInspectionHistory();
+    }
+
+    // Petersime Hatcher history
+    if (sectionId === "petersimeHatcherSection") {
+        await loadPetersimeHatcherInspectionHistory();
     }
 }
 
@@ -3435,6 +3576,420 @@ function loadChickMasterChecklist() {
 }
 
 
+function loadPetersimeChecklist() {
+
+    const frequency =
+        document.getElementById("petersimeFrequency").value;
+
+    const container =
+        document.getElementById("petersimeChecklist");
+
+    if (!frequency) {
+        container.innerHTML =
+            "Select inspection frequency to load checklist.";
+        return;
+    }
+
+    let periods = [];
+    let groups = [];
+    let heading = "";
+
+    
+    // DAILY INSPECTION
+    if (frequency === "Daily") {
+
+        heading = "PETERSIME HATCHER DAILY MAINTENANCE CHECKLIST";
+
+        const selectedDay =
+            document.getElementById("petersimeDay").value;
+
+        if (selectedDay === "") {
+            container.innerHTML =
+                "Please select Inspection Day.";
+            return;
+        }
+
+        const dayNames = [
+            "Monday", "Tuesday", "Wednesday",
+            "Thursday", "Friday", "Saturday"
+        ];
+
+        periods = [dayNames[Number(selectedDay)]];
+
+        groups = [
+            {
+                name: "1. DOORS",
+                items: [
+                    "CLEANLINESS",
+                    "SEALS and Hinges",
+                    "Opening and Closing"
+                ]
+            },
+            {
+                name: "2. VENTILATION DAMPER",
+                items: [
+                    "CLEANLINESS",
+                    "Auto Operation"
+                ]
+            },
+            {
+                name: "3. PROBES",
+                items: [
+                    "CLEANLINESS",
+                    "Clips and Wicks"
+                ]
+            },
+            {
+                name: "4. PARAMETERS",
+                items: [
+                    "Temperature reading",
+                    "Humidity reading",
+                    "Alarm"
+                ]
+            },
+            {
+                name: "5. FAN",
+                items: [
+                    "Air circulation",
+                    "Abnormal motor sound"
+                ]
+            }
+        ];
+
+    }
+
+    
+
+    // WEEKLY INSPECTION
+    else if (frequency === "Weekly") {
+
+        heading = "PETERSIME HATCHER WEEKLY MAINTENANCE CHECKLIST";
+
+        periods = [
+            "Week 1", "Week 2",
+            "Week 3", "Week 4"
+        ];
+
+        groups = [
+            {
+                name: "1. VENTILATION SYSTEM",
+                items: [
+                    "Check correct functioning of damper",
+                    "Check damper cleanliness",
+                    "Inspect damper actuator operation"
+                ]
+            },
+            {
+                name: "2. FAN AND AIRFLOW SYSTEM",
+                items: [
+                    "Clean circulation fan blades and guards",
+                    "Check fan motor bearings for noise and heat",
+                    "Verify correct fan rotation direction",
+                    "Check airflow circulation"
+                ]
+            },
+            {
+                name: "3. ELECTRICAL SYSTEM",
+                items: [
+                    "Inspect control panel for dust and moisture",
+                    "Check power and control terminal tightness",
+                    "Check indicator lamps and switches",
+                    "Verify earthing connection"
+                ]
+            },
+            {
+                name: "4. HUMIDIFICATION AND COOLING SYSTEM",
+                items: [
+                    "Clean humidifier motor",
+                    "Check both solenoid valve operation",
+                    "Inspect and clean both water filters / strainers"
+                ]
+            }
+        ];
+
+    }
+
+    // MONTHLY INSPECTION
+    else if (frequency === "Monthly") {
+
+        heading = "PETERSIME HATCHER MONTHLY MAINTENANCE CHECKLIST";
+
+        periods = ["Inspection"];
+
+        groups = [
+            {
+                name: "1. SENSORS AND CONTROLS",
+                items: [
+                    "Check temperature sensor accuracy",
+                    "Check humidity sensor accuracy",
+                    "Check CO2 sensor if equipped",
+                    "Verify controller readings",
+                    "Test high and low temperature alarms"
+                ]
+            },
+            {
+                name: "2. FAN AND AIRFLOW SYSTEM",
+                items: [
+                    "Clean fan blades and guards",
+                    "Inspect fan motor bearings",
+                    "Check motor vibration and noise",
+                    "Inspect fan electrical connections"
+                ]
+            },
+            {
+                name: "3. HEATING SYSTEM",
+                items: [
+                    "Inspect heating elements",
+                    "Check heater contactors",
+                    "Check safety cut-outs",
+                    "Clean heater surfaces"
+                ]
+            },
+            {
+                name: "4. CABINET AND DOORS",
+                items: [
+                    "Inspect door gaskets",
+                    "Check cabinet air leakage",
+                    "Inspect insulation condition"
+                ]
+            },
+            {
+                name: "5. HUMIDIFICATION AND COOLING",
+                items: [
+                    "Check cooling solenoid valve operation",
+                    "Clean water filters",
+                    "Inspect water circulation pipes"
+                ]
+            }
+        ];
+
+    }
+
+    // THREE MONTHS INSPECTION
+    else if (frequency === "3 Months") {
+
+        heading = "PETERSIME HATCHER THREE MONTHS MAINTENANCE CHECKLIST";
+
+        periods = ["Inspection"];
+
+        groups = [
+            {
+                name: "1. FAN SYSTEM",
+                items: [
+                    "Clean fan blades and motor",
+                    "Check fan direction and air circulation",
+                    "Inspect fan blade balance and vibration",
+                    "Check fan motor speed",
+                    "Inspect motor bearings"
+                ]
+            },
+            {
+                name: "2. WATER CIRCULATION SYSTEM",
+                items: [
+                    "Check cooling water inlet temperature",
+                    "Check cooling water pressure",
+                    "Check humidification water pressure",
+                    "Inspect water pipes for leakage",
+                    "Check solenoid valve operation",
+                    "Clean all water strainers"
+                ]
+            },
+            {
+                name: "3. ELECTRICAL SYSTEM",
+                items: [
+                    "Tighten electrical cabinet terminals",
+                    "Inspect incoming power connections",
+                    "Inspect control wiring",
+                    "Check for moisture inside control cabinet",
+                    "Inspect cabinet door gasket"
+                ]
+            },
+            {
+                name: "4. EXTERNAL STRUCTURE",
+                items: [
+                    "Inspect silicone seals in hatcher joints",
+                    "Inspect floor grouting",
+                    "Clean exhaust flange",
+                    "Check exhaust operation",
+                    "Inspect hatcher baskets for damage"
+                ]
+            }
+        ];
+
+    }
+
+    // SIX MONTHS INSPECTION
+    else if (frequency === "6 Months") {
+
+        heading = "PETERSIME HATCHER SIX MONTHS MAINTENANCE CHECKLIST";
+
+        periods = ["Inspection"];
+
+        groups = [
+            {
+                name: "1. COMPLETE MECHANICAL SYSTEM",
+                items: [
+                    "Inspect and lubricate moving parts according to manufacturer instructions",
+                    "Inspect fan bearings and shafts",
+                    "Inspect door hinges and mechanisms",
+                    "Inspect and align motors where required",
+                    "Check motor current against nameplate rating",
+                    "Inspect motor insulation condition"
+                ]
+            },
+            {
+                name: "2. ELECTRICAL AND SAFETY SYSTEM",
+                items: [
+                    "Inspect electrical cables and connections",
+                    "Check control cabinet components",
+                    "Test safety interlocks",
+                    "Test emergency stop switches",
+                    "Check power failure alarm"
+                ]
+            },
+            {
+                name: "3. VENTILATION SYSTEM",
+                items: [
+                    "Deep clean air ducts",
+                    "Inspect ventilation passages",
+                    "Inspect and replace damaged fan blades",
+                    "Check damper mechanisms"
+                ]
+            },
+            {
+                name: "4. WATER AND HUMIDIFICATION SYSTEM",
+                items: [
+                    "Clean cooling water pipelines",
+                    "Inspect humidification water pipelines",
+                    "Clean filters and strainers",
+                    "Inspect solenoid valves",
+                    "Check all water connections for leakage"
+                ]
+            },
+            {
+                name: "5. CALIBRATION AND GENERAL INSPECTION",
+                items: [
+                    "Verify temperature calibration",
+                    "Verify humidity calibration",
+                    "Check sensor readings against reference instruments",
+                    "Test all alarms",
+                    "Inspect door gaskets and replace if necessary",
+                    "Perform complete machine condition inspection"
+                ]
+            }
+        ];
+
+    }
+
+    const totalItems = groups.reduce(
+        (total, group) => total + group.items.length, 0
+    );
+
+    let html = `
+        <div style="background:#eaf2f8;padding:12px;">
+
+            <div style="background:#1f4e79;color:white;
+                padding:15px;text-align:center;">
+                <h2>PETERSIME HATCHER</h2>
+                <h3>${heading}</h3>
+                <p>Total Inspection Points: ${totalItems}</p>
+            </div>
+    `;
+
+    periods.forEach((period, periodLoopIndex) => {
+
+    const periodIndex =
+        frequency === "Daily"
+            ? Number(document.getElementById("petersimeDay").value)
+            : periodLoopIndex;
+        let itemIndex = 0;
+
+        html += `
+            <div style="background:white;
+                border:2px solid #1f4e79;
+                margin-top:20px;padding:12px;">
+
+                <h2 style="background:#1f4e79;color:white;
+                    padding:12px;text-align:center;">
+                    ${period.toUpperCase()}
+                </h2>
+        `;
+
+        groups.forEach(group => {
+
+            html += `
+                <h3 style="background:#dceaf7;
+                    color:#1f4e79;padding:12px;">
+                    ${group.name}
+                </h3>
+            `;
+
+            group.items.forEach(item => {
+
+                html += `
+                    <div style="border:1px solid #c5d9ed;
+                        padding:12px;margin-bottom:12px;">
+
+                        <strong>
+                            ${itemIndex + 1}. ${item}
+                        </strong>
+
+                        <br><br>
+
+                        <label>Inspection Status:</label>
+
+                        <select
+                            id="petersimeStatus_${itemIndex}_${periodIndex}"
+                            style="width:100%;padding:10px;">
+
+                            <option value="">Select Status</option>
+                            <option value="OK">OK</option>
+                            <option value="Not OK">Not OK</option>
+                            <option value="N/A">N/A</option>
+
+                        </select>
+
+                        <br><br>
+
+                        <label>Action Performed / Remarks:</label>
+
+                        <textarea
+                            id="petersimeAction_${itemIndex}_${periodIndex}"
+                            rows="2"
+                            style="width:100%;box-sizing:border-box;
+                            padding:10px;"
+                            placeholder="Enter action or remarks..."></textarea>
+
+                    </div>
+                `;
+
+                itemIndex++;
+
+            });
+
+        });
+
+        html += `
+            <button type="button"
+                onclick="savePetersimeInspection(${periodIndex})"
+                style="width:100%;background:#198754;color:white;
+                padding:14px;border:none;border-radius:8px;
+                font-weight:bold;font-size:16px;">
+
+                SAVE ${period.toUpperCase()} INSPECTION
+
+            </button>
+
+            </div>
+        `;
+
+    });
+
+    html += `</div>`;
+
+    container.innerHTML = html;
+}
+
 async function saveChickHatcherInspection(periodIndex = null) {
 
     const message = document.getElementById("hatcherMessage");
@@ -3589,6 +4144,237 @@ async function saveChickHatcherInspection(periodIndex = null) {
     if (typeof loadChickHatcherInspectionHistory === "function") {
         await loadChickHatcherInspectionHistory();
     }
+}
+
+async function savePetersimeInspection(periodIndex = null) {
+
+    const message =
+        document.getElementById("petersimeMessage");
+
+    const machineNo =
+        document.getElementById("petersimeMachineNo").value.trim();
+
+    const frequency =
+        document.getElementById("petersimeFrequency").value;
+
+    const inspectionDate =
+        document.getElementById("petersimeDate").value;
+
+    const weekNo =
+        document.getElementById("petersimeWeek").value.trim();
+
+    const checkedBy =
+        document.getElementById("petersimeCheckedBy").value.trim();
+
+    const approvedBy =
+        document.getElementById("petersimeApprovedBy").value.trim();
+const checkedSignature =
+    document.getElementById("petersimeCheckedSignature")?.value.trim() || "";
+
+const approvedSignature =
+    document.getElementById("petersimeApprovedSignature")?.value.trim() || "";
+    
+
+    if (!machineNo || !frequency || !inspectionDate || !checkedBy) {
+        message.innerHTML = "Please complete all required fields.";
+        return;
+    }
+
+    const checklist = [];
+
+    const selects = document.querySelectorAll(
+        "#petersimeChecklist select[id^='petersimeStatus_']"
+    );
+
+    for (const select of selects) {
+
+        const parts = select.id.split("_");
+
+        const itemIndex = Number(parts[1]);
+        const currentPeriodIndex = Number(parts[2]);
+
+        if (
+            periodIndex !== null &&
+            currentPeriodIndex !== periodIndex
+        ) {
+            continue;
+        }
+
+        const actionField = document.getElementById(
+            `petersimeAction_${itemIndex}_${currentPeriodIndex}`
+        );
+
+        if (!select.value) {
+            message.innerHTML =
+                "Please complete every inspection point for this period.";
+            select.focus();
+            return;
+        }
+
+        checklist.push({
+            item_index: itemIndex,
+            period_index: currentPeriodIndex,
+            status: select.value,
+            action: actionField ? actionField.value.trim() : ""
+        });
+    }
+
+    if (checklist.length === 0) {
+        message.innerHTML = "No inspection points found.";
+        return;
+    }
+
+    const saveName =
+        periodIndex !== null
+            ? frequency + " inspection period " + (periodIndex + 1)
+            : frequency;
+
+    message.innerHTML = "Saving " + saveName + "...";
+
+    const { data: userData, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !userData.user) {
+        message.innerHTML = "Please log in again.";
+        return;
+    }
+
+    const inspectionData = {
+        machine_no: machineNo,
+        frequency: frequency,
+        inspection_date: inspectionDate,
+        week_number: weekNo || null,
+        checked_by: checkedBy,
+        approved_by: approvedBy || null,
+        checked_signature: checkedSignature || null,
+        approved_signature: approvedSignature || null,
+        checklist: checklist,
+        created_by: userData.user.id
+    };
+
+    const { error } = await supabaseClient
+        .from("petersime_hatcher_inspections")
+        .insert([inspectionData]);
+
+    if (error) {
+        console.error("Petersime save error:", error);
+        message.innerHTML = "Save failed: " + error.message;
+        return;
+    }
+
+ message.innerHTML =
+    saveName + " saved successfully!";
+
+// Refresh Petersime inspection history
+await loadPetersimeHatcherInspectionHistory();
+
+}
+
+async function loadPetersimeHatcherInspectionHistory() {
+
+    const container = document.getElementById(
+        "petersimeHatcherHistory"
+    );
+
+    if (!container) {
+        console.error("Petersime history container not found.");
+        return;
+    }
+
+    container.innerHTML = "Loading inspection history...";
+
+    const { data, error } = await supabaseClient
+        .from("petersime_hatcher_inspections")
+        .select("*")
+        .order("inspection_date", { ascending: false });
+
+    if (error) {
+        console.error("Petersime history error:", error);
+        container.innerHTML =
+            "Could not load inspection history: " + error.message;
+        return;
+    }
+
+    if (!data || data.length === 0) {
+        container.innerHTML =
+            "<p>No Petersime inspection records found.</p>";
+        return;
+    }
+
+    const safe = value => String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+
+    let html = `
+        <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;
+            font-size:13px;">
+
+            <thead>
+                <tr style="background:#1f4e79;color:white;">
+                    <th style="padding:10px;border:1px solid #ccc;">No.</th>
+                    <th style="padding:10px;border:1px solid #ccc;">Machine</th>
+                    <th style="padding:10px;border:1px solid #ccc;">Frequency</th>
+                    <th style="padding:10px;border:1px solid #ccc;">Date</th>
+                    <th style="padding:10px;border:1px solid #ccc;">Week No.</th>
+                    <th style="padding:10px;border:1px solid #ccc;">Checked By</th>
+                    <th style="padding:10px;border:1px solid #ccc;">Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+    `;
+
+    data.forEach((record, index) => {
+
+        html += `
+            <tr>
+                <td style="padding:8px;border:1px solid #ccc;">
+                    ${index + 1}
+                </td>
+
+                <td style="padding:8px;border:1px solid #ccc;">
+                    ${safe(record.machine_no)}
+                </td>
+
+                <td style="padding:8px;border:1px solid #ccc;">
+                    ${safe(record.frequency)}
+                </td>
+
+                <td style="padding:8px;border:1px solid #ccc;">
+                    ${safe(record.inspection_date)}
+                </td>
+
+                <td style="padding:8px;border:1px solid #ccc;">
+                    ${safe(record.week_number || "-")}
+                </td>
+
+                <td style="padding:8px;border:1px solid #ccc;">
+                    ${safe(record.checked_by)}
+                </td>
+
+                <td style="padding:8px;border:1px solid #ccc;">
+                    <button
+                        onclick="viewPetersimeHatcherInspection('${safe(record.id)}')"
+                        style="background:#198754;color:white;
+                        padding:8px;border:none;border-radius:5px;">
+                        View / Print
+                    </button>
+                </td>
+            </tr>
+        `;
+    });
+
+    html += `
+            </tbody>
+        </table>
+        </div>
+    `;
+
+    container.innerHTML = html;
 }
 
 
@@ -4431,57 +5217,68 @@ async function loadChickHatcherInspectionHistory() {
 }
 
 
-async function viewChickHatcherInspection(id) {
 
-    // 1. Load selected inspection
+
+
+async function viewPetersimeHatcherInspection(id) {
+
+    // 1. LOAD SELECTED INSPECTION
     const { data, error } = await supabaseClient
-        .from("chick_master_hatcher_inspections")
+        .from("petersime_hatcher_inspections")
         .select("*")
         .eq("id", id)
         .single();
 
     if (error) {
-        alert("Could not load Hatcher inspection: " + error.message);
+        alert("Could not load inspection: " + error.message);
         return;
     }
 
-    // 2. Original inspection point descriptions
+    // THIS PRINT FORMAT IS FOR DAILY INSPECTIONS
+    if (data.frequency !== "Daily") {
+        alert("Separate day printing is available for Daily inspections.");
+        return;
+    }
+
     const dayNames = [
         "Monday", "Tuesday", "Wednesday",
         "Thursday", "Friday", "Saturday"
     ];
 
+    // 2. PETERSIME HATCHER DAILY CHECKLIST
     const pointDefinitions = [
-        { section: "1. DOORS", point: "CLEANLINESS" },
-        { section: "1. DOORS", point: "SEALS and Hinges" },
-        { section: "1. DOORS", point: "Opening and Closing" },
+        { sectionNo: "1", section: "DOORS", description: "CLEANLINESS" },
+        { sectionNo: "1", section: "DOORS", description: "SEALS and Hinges" },
+        { sectionNo: "1", section: "DOORS", description: "Opening and Closing" },
 
-        { section: "2. Ventilation Damper", point: "CLEANLINESS" },
-        { section: "2. Ventilation Damper", point: "Auto OPERATION" },
+        { sectionNo: "2", section: "Ventilation Damper", description: "CLEANLINESS" },
+        { sectionNo: "2", section: "Ventilation Damper", description: "Auto OPERATION" },
 
-        { section: "3. PROBES", point: "CLEANLINESS" },
-        { section: "3. PROBES", point: "CLIPS and Wicks" },
+        { sectionNo: "3", section: "PROBES", description: "CLEANLINESS" },
+        { sectionNo: "3", section: "PROBES", description: "Clips and Wicks" },
 
-        { section: "4. Parameters", point: "Temperature reading" },
-        { section: "4. Parameters", point: "Humidity reading" },
-        { section: "4. Parameters", point: "Alarm" },
+        { sectionNo: "4", section: "Parameters", description: "Temperature reading" },
+        { sectionNo: "4", section: "Parameters", description: "Humidity reading" },
+        { sectionNo: "4", section: "Parameters", description: "Alarm" },
 
-        { section: "5. Fan", point: "Air circulation" },
-        { section: "5. Fan", point: "Abnormal motor sound" }
+        { sectionNo: "5", section: "Fan", description: "Air circulation" },
+        { sectionNo: "5", section: "Fan", description: "Abnormal motor sound" }
     ];
 
-    // 3. Get all daily inspections for the same machine and week
+    // 3. LOAD ALL DAILY RECORDS FOR THE SAME MACHINE AND WEEK
     let records = [data];
 
-    if (data.frequency === "Daily" && data.week_no) {
+    if (data.week_number !== null &&
+        data.week_number !== undefined &&
+        data.week_number !== "") {
 
         const { data: weeklyData, error: weeklyError } =
             await supabaseClient
-                .from("chick_master_hatcher_inspections")
+                .from("petersime_hatcher_inspections")
                 .select("*")
                 .eq("machine_no", data.machine_no)
                 .eq("frequency", "Daily")
-                .eq("week_no", data.week_no)
+                .eq("week_number", data.week_number)
                 .order("inspection_date", { ascending: true });
 
         if (weeklyError) {
@@ -4495,15 +5292,24 @@ async function viewChickHatcherInspection(id) {
         }
     }
 
-    // 4. Protect displayed text
+    // 4. SAFE TEXT
     const safe = value => String(value ?? "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
 
-    // 5. Prepare weekly inspection rows
-    let checklistRows = "";
+    // 5. ORGANIZE SAVED INSPECTIONS BY DAY
+    const dailyResults = {};
+    const dailyDates = {};
+    const dailyRecord = {};
+
+    for (let day = 0; day < 6; day++) {
+        dailyResults[day] = {};
+        dailyDates[day] = "";
+        dailyRecord[day] = null;
+    }
 
     records.forEach(record => {
 
@@ -4511,48 +5317,182 @@ async function viewChickHatcherInspection(id) {
             ? record.checklist
             : [];
 
-        const periodIndex = items.length > 0
-            ? Number(items[0].period_index)
-            : -1;
+        if (items.length === 0) return;
 
-        const dayName = dayNames[periodIndex] || "Inspection";
+        const dayIndex = Number(items[0].period_index);
 
-        checklistRows += `
-            <tr class="day-heading">
-                <td colspan="4">
-                    ${safe(dayName)}
-                    - Inspection Date: ${safe(record.inspection_date)}
-                </td>
-            </tr>
-        `;
+        if (!Number.isInteger(dayIndex) ||
+            dayIndex < 0 || dayIndex > 5) return;
 
-        items.sort((a, b) =>
-            Number(a.item_index) - Number(b.item_index)
-        );
+        dailyDates[dayIndex] = record.inspection_date || "";
+        dailyRecord[dayIndex] = record;
 
         items.forEach(item => {
-
-            const point = pointDefinitions[Number(item.item_index)];
-
-            const description = point
-                ? point.point
-                : "Inspection point " + (Number(item.item_index) + 1);
-
-            const section = point ? point.section : "-";
-
-          checklistRows += `
-    <tr>
-        <td>${Number(item.item_index) + 1}</td>
-        <td>${safe(section)}</td>
-        <td>${safe(description)}</td>
-        <td>${safe(item.status)}</td>
-        <td>${safe(item.action || "-")}</td>
-    </tr>
-`; 
+            dailyResults[dayIndex][Number(item.item_index)] = item;
         });
     });
 
-    // 6. Open print window
+    
+    // 6. SELECT DAY TO PRINT
+    const dayChoice = prompt(
+        "SELECT PETERSIME INSPECTION REPORT\n\n" +
+        "1 - Monday\n" +
+        "2 - Tuesday\n" +
+        "3 - Wednesday\n" +
+        "4 - Thursday\n" +
+        "5 - Friday\n" +
+        "6 - Saturday\n" +
+        "7 - ALL IN ONE (Monday-Saturday)\n\n" +
+        "Enter number (1-7):"
+    );
+
+    if (dayChoice === null) return;
+
+    const choice = Number(dayChoice);
+
+    if (!Number.isInteger(choice) || choice < 1 || choice > 7) {
+        alert("Please enter a number from 1 to 7.");
+        return;
+    }
+
+    const allInOne = choice === 7;
+    const selectedDay = allInOne ? -1 : choice - 1;
+
+    // 7. BUILD CHECKLIST TABLE
+    let tableRows = "";
+    let currentSection = "";
+
+    if (allInOne) {
+
+        // ALL SIX DAYS IN ONE TABLE
+        pointDefinitions.forEach((point, itemIndex) => {
+
+            if (point.section !== currentSection) {
+
+                currentSection = point.section;
+
+                tableRows += `
+                    <tr class="section-row">
+                        <td>${safe(point.sectionNo)}</td>
+                        <td>${safe(point.section)}:</td>
+                        ${Array(12).fill("<td></td>").join("")}
+                    </tr>
+                `;
+            }
+
+            let dayCells = "";
+
+            for (let day = 0; day < 6; day++) {
+
+                const result = dailyResults[day][itemIndex];
+
+                dayCells += `
+                    <td>${safe(result ? result.status : "")}</td>
+                    <td>${safe(result ? result.action : "")}</td>
+                `;
+            }
+
+            tableRows += `
+                <tr>
+                    <td></td>
+                    <td>${safe(point.description)}</td>
+                    ${dayCells}
+                </tr>
+            `;
+        });
+
+    } else {
+
+        // ONE SELECTED DAY
+        const selectedRecord = dailyRecord[selectedDay];
+
+        if (!selectedRecord) {
+            alert(
+                dayNames[selectedDay] +
+                " inspection has not been saved for this machine and week."
+            );
+            return;
+        }
+
+        pointDefinitions.forEach((point, itemIndex) => {
+
+            if (point.section !== currentSection) {
+
+                currentSection = point.section;
+
+                tableRows += `
+                    <tr class="section-row">
+                        <td>${safe(point.sectionNo)}</td>
+                        <td colspan="3">${safe(point.section)}:</td>
+                    </tr>
+                `;
+            }
+
+            const result = dailyResults[selectedDay][itemIndex];
+
+            tableRows += `
+                <tr>
+                    <td></td>
+                    <td>${safe(point.description)}</td>
+                    <td>${safe(result ? result.status : "")}</td>
+                    <td>${safe(result ? result.action : "")}</td>
+                </tr>
+            `;
+        });
+    }
+
+    // 8. PREPARE PRINT HEADINGS
+    const selectedRecord = allInOne
+        ? data
+        : dailyRecord[selectedDay];
+
+    const selectedDate = allInOne
+        ? "Monday - Saturday"
+        : dailyDates[selectedDay];
+
+    let tableHead = "";
+
+    if (allInOne) {
+
+        tableHead = `
+            <thead>
+                <tr>
+                    <th rowspan="2">No.</th>
+                    <th rowspan="2">Inspection Check Points</th>
+                    ${dayNames.map(day =>
+                        `<th colspan="2">${day}</th>`
+                    ).join("")}
+                </tr>
+                <tr>
+                    ${Array(6).fill(
+                        "<th>Status</th><th>Action</th>"
+                    ).join("")}
+                </tr>
+                <tr>
+                    <th></th>
+                    <th>Inspection Date</th>
+                    ${dayNames.map((day, index) =>
+                        `<th colspan="2">${safe(dailyDates[index] || "________")}</th>`
+                    ).join("")}
+                </tr>
+            </thead>
+        `;
+
+    } else {
+
+        tableHead = `
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Inspection Check Points</th>
+                    <th>Status</th>
+                    <th>Action Performed / Remarks</th>
+                </tr>
+            </thead>
+        `;
+    }
+
+    // 9. OPEN PRINT WINDOW
     const printWindow = window.open("", "_blank");
 
     if (!printWindow) {
@@ -4560,73 +5500,133 @@ async function viewChickHatcherInspection(id) {
         return;
     }
 
-    // 7. Create professional report
+    // 10. PRINT REPORT
     printWindow.document.write(`
     <!DOCTYPE html>
     <html>
     <head>
-        <title>Chick Master Hatcher Inspection Report</title>
+
+        <title>Petersime Hatcher Daily Checklist</title>
 
         <style>
+
+       @page {
+    size: ${allInOne ? "A4 landscape" : "A4 portrait"};
+    margin: 8mm;
+}
+
             body {
                 font-family: Arial, sans-serif;
-                margin: 20px;
+                margin: 10px;
                 color: black;
             }
 
-            h2, h3 {
+            .header {
+                display: grid;
+                grid-template-columns: 90px 1fr 150px;
+                align-items: center;
+                border: 1px solid black;
+                padding: 8px;
+                min-height: 65px;
+            }
+
+            .header img {
+                max-width: 85px;
+                max-height: 60px;
+                object-fit: contain;
+            }
+
+            .header .agp-logo {
+                max-width: 145px;
+                justify-self: end;
+            }
+
+            .header-title {
                 text-align: center;
-                margin: 6px;
+                font-size: 16px;
+                font-weight: bold;
+                line-height: 1.5;
+            }
+
+            .day-title {
+                font-size: 17px;
+                margin-top: 5px;
             }
 
             .details {
-                margin-top: 25px;
-                margin-bottom: 20px;
+                border: 1px solid black;
+                padding: 9px;
                 line-height: 2;
+                font-size: 12px;
+            }
+
+            .details-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 4px 15px;
             }
 
             table {
                 width: 100%;
                 border-collapse: collapse;
-                font-size: 12px;
+                table-layout: fixed;
+              font-size: ${allInOne ? "7px" : "11px"};  
             }
 
             th, td {
                 border: 1px solid black;
-                padding: 8px;
-                text-align: left;
+                padding: 8px 5px;
+                text-align: center;
+                overflow-wrap: anywhere;
             }
 
-            th {
+            thead th {
                 background: #eeeeee;
             }
 
-            .day-heading td {
-                background: #dceaf7;
-                font-weight: bold;
-                font-size: 14px;
-                padding: 12px;
+            th:nth-child(1),
+            td:nth-child(1) {
+                width: 7%;
             }
 
-            .remarks-row td {
-                background: #fafafa;
-                padding: 7px 12px;
+            th:nth-child(2),
+            td:nth-child(2) {
+                width: 38%;
+                text-align: left;
+            }
+
+            th:nth-child(3),
+            td:nth-child(3) {
+                width: 15%;
+            }
+
+            th:nth-child(4),
+            td:nth-child(4) {
+                width: 40%;
+                text-align: left;
+            }
+
+            .section-row td {
+                font-weight: bold;
+                background: #eeeeee;
+            }
+
+            .section-row td:first-child {
+                text-align: center;
             }
 
             .signatures {
-                display: flex;
-                justify-content: space-between;
-                margin-top: 65px;
-            }
-
-            .signatures div {
-                width: 42%;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 25px;
+                margin-top: 45px;
+                font-size: 12px;
                 line-height: 2;
             }
 
             .print-button {
-                padding: 12px 25px;
-                margin-bottom: 20px;
+                padding: 12px 20px;
+                margin-bottom: 15px;
                 background: #1f4e79;
                 color: white;
                 border: none;
@@ -4634,72 +5634,113 @@ async function viewChickHatcherInspection(id) {
             }
 
             @media print {
-                body {
-                    margin: 10mm;
-                }
-
                 .print-button {
                     display: none;
+                }
+
+                body {
+                    margin: 0;
                 }
 
                 tr {
                     page-break-inside: avoid;
                 }
             }
+
         </style>
+
     </head>
 
     <body>
+<button class="print-button" onclick="window.print()">
+    PRINT ${
+        allInOne
+            ? "ALL DAYS WEEKLY"
+            : dayNames[selectedDay].toUpperCase()
+    } CHECKLIST
+</button>
+     
 
-        <button class="print-button" onclick="window.print()">
-            PRINT WEEKLY INSPECTION REPORT
-        </button>
+        <div class="header">
 
-        <h2>AGP POULTRY PLC</h2>
-        <h3>CHICK MASTER HATCHER</h3>
-        <h3>PREVENTIVE MAINTENANCE INSPECTION REPORT</h3>
+            <img src="ethio_chicken_logo.png"
+                 alt="EthioChicken Logo">
 
-        <hr>
+            <div class="header-title">
+              PETERSIME HATCHER
+<br>
+DAILY MAINTENANCE CHECK LIST
 
-        <div class="details">
+<div class="day-title">
+    ${allInOne
+        ? "WEEKLY REPORT - MONDAY TO SATURDAY"
+        : dayNames[selectedDay].toUpperCase()}
+</div>
+            </div>
 
-            <strong>Machine Number:</strong>
-            ${safe(data.machine_no)}<br>
-
-            <strong>Inspection Frequency:</strong>
-            ${safe(data.frequency)}<br>
-
-            <strong>Week Number:</strong>
-            ${safe(data.week_no || "-")}<br>
-
-            <strong>Number of Inspection Records:</strong>
-            ${records.length}<br>
-
-            <strong>Checked By:</strong>
-            ${safe(data.checked_by)}<br>
-
-            <strong>Approved By:</strong>
-            ${safe(data.approved_by || "Pending")}
+            <img class="agp-logo"
+                 src="agp_poultry_logo.png"
+                 alt="AGP Poultry Logo">
 
         </div>
 
-        <h3>INSPECTION RESULTS</h3>
+        <div class="details">
 
-        <table>
-          <thead>
-    <tr>
-        <th>No.</th>
-        <th>Section</th>
-        <th>Inspection Point Description</th>
-        <th>Status</th>
-        <th>Action Performed / Remarks</th>
-    </tr>
-</thead>  
+            <div class="details-grid">
 
-            <tbody>
-                ${checklistRows}
-            </tbody>
-        </table>
+                <div>
+                    <strong>Inspection Date:</strong>
+                    ${safe(selectedDate)}
+                </div>
+
+                <div>
+                    <strong>Week Number:</strong>
+                    ${safe(data.week_number || "________")}
+                </div>
+
+                <div>
+                    <strong>Machine No.:</strong>
+                    ${safe(data.machine_no)}
+                </div>
+
+                <div>
+                    <strong>Frequency:</strong>
+                    Daily
+                </div>
+
+                <div>
+                    <strong>Checked By:</strong>
+                    ${safe(selectedRecord.checked_by)}
+                </div>
+
+                <div>
+                    <strong>Approved By:</strong>
+                    ${safe(selectedRecord.approved_by || "________")}
+                </div>
+
+                <div>
+                    Signature: ${safe(selectedRecord.checked_signature || "____________")}
+                </div>
+
+                <div>
+                    Signature: ${safe(selectedRecord.approved_signature || "____________")}
+                </div>
+
+            </div>
+
+        </div>
+
+        <br>
+
+ <table>
+
+    ${tableHead}
+
+    <tbody>
+        ${tableRows}
+    </tbody>
+
+</table>
 
         <div class="signatures">
 
