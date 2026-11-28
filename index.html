@@ -822,6 +822,331 @@
             No inspection records loaded.
         </div>
 
+        </div>
+
+        <hr>
+
+<!-- WEEKLY GENERATOR FUEL CONSUMPTION REPORT -->
+
+<div id="generatorFuelReportSection">
+
+    <h2 style="text-align:center;">AGP POULTRY PLC</h2>
+    <h3 style="text-align:center;">HATCHERY MAINTENANCE DEPARTMENT</h3>
+    <h3 style="text-align:center;">
+        WEEKLY GENERATOR FUEL CONSUMPTION REPORT
+    </h3>
+
+    <hr>
+
+    <label>Week Number:</label><br>
+    <input type="number" id="fuelWeekNo" min="1" max="53">
+    <br><br>
+
+    <label>Report Date:</label><br>
+    <input type="date" id="fuelReportDate">
+    <br><br>
+
+    <h3>1. GENERATOR READINGS</h3>
+
+    <table border="1" width="100%"
+        style="border-collapse:collapse;">
+        <tr>
+            <th colspan="5">GENERATOR 1</th>
+        </tr>
+        <tr>
+            <td colspan="5">
+                <label>Generator:</label><br>
+                <select id="fuelGeneratorName">
+                    <option value="">Select Generator</option>
+                    <option value="Perkins">Perkins - 350 kVA</option>
+                    <option value="Cummins 285.5">Cummins - 285.5 kVA</option>
+                    <option value="Cummins 275">Cummins - 275 kVA</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <th>Start Hour</th>
+            <th>Stop Hour</th>
+            <th>Total Run Hour</th>
+            <th>Fuel Consumed (L)</th>
+            <th>Start/Stop Count</th>
+        </tr>
+        <tr>
+            <td>
+                <input type="text" id="fuelStartHour"
+                    readonly placeholder="Previous stop">
+            </td>
+            <td>
+                <input type="text" id="fuelStopHour"
+                    placeholder="HH:MM:SS">
+            </td>
+            <td>
+                <input type="text" id="fuelTotalRunHours"
+                    readonly>
+            </td>
+            <td>
+                <input type="number" id="fuelConsumed"
+                    min="0" step="0.01">
+            </td>
+            <td>
+                <input type="number" id="fuelStartStopCount"
+                    min="0">
+            </td>
+        </tr>
+        <tr>
+            <th colspan="5">Electricity Meter (kWh)</th>
+        </tr>
+        <tr>
+            <th colspan="2">Start kWh</th>
+            <th colspan="3">Stop kWh</th>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <input type="number" id="fuelStartKwh"
+                    readonly>
+            </td>
+            <td colspan="3">
+                <input type="number" id="fuelStopKwh"
+                    min="0" step="0.01">
+            </td>
+        </tr>
+        <tr>
+            <th colspan="5">GENERATOR 2</th>
+        </tr>
+        <tr>
+            <td colspan="5">
+                <label>Generator:</label><br>
+                <select id="fuelGeneratorName2">
+                    <option value="">Select Generator</option>
+                    <option value="Perkins">Perkins - 350 kVA</option>
+                    <option value="Cummins 285.5">Cummins - 285.5 kVA</option>
+                    <option value="Cummins 275">Cummins - 275 kVA</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <th>Start Hour</th>
+            <th>Stop Hour</th>
+            <th>Total Run Hour</th>
+            <th>Fuel Consumed (L)</th>
+            <th>Start/Stop Count</th>
+        </tr>
+        <tr>
+            <td>
+                <input type="text" id="fuelStartHour2"
+                    readonly placeholder="Previous stop">
+            </td>
+            <td>
+                <input type="text" id="fuelStopHour2"
+                    placeholder="HH:MM:SS">
+            </td>
+            <td>
+                <input type="text" id="fuelTotalRunHours2"
+                    readonly>
+            </td>
+            <td>
+                <input type="number" id="fuelConsumed2"
+                    min="0" step="0.01">
+            </td>
+            <td>
+                <input type="number" id="fuelStartStopCount2"
+                    min="0">
+            </td>
+        </tr>
+        <tr>
+            <th colspan="5">Electricity Meter (kWh)</th>
+        </tr>
+        <tr>
+            <th colspan="2">Start kWh</th>
+            <th colspan="3">Stop kWh</th>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <input type="number" id="fuelStartKwh2"
+                    readonly>
+            </td>
+            <td colspan="3">
+                <input type="number" id="fuelStopKwh2"
+                    min="0" step="0.01">
+            </td>
+        </tr>
+    </table>
+
+    <hr>
+
+    <h3>2. BOTH GENERATORS TOTAL</h3>
+
+    <table border="1" width="100%"
+        style="border-collapse:collapse;">
+        <tr>
+            <th>Total Run Hours</th>
+            <th>Total Fuel Consumed (L)</th>
+            <th>Total kWh Used</th>
+        </tr>
+        <tr>
+            <td>
+                <input type="text" id="fuelCombinedRunHours" readonly>
+            </td>
+            <td>
+                <input type="number" id="fuelCombinedConsumed" readonly>
+            </td>
+            <td>
+                <input type="number" id="fuelCombinedKwh" readonly>
+            </td>
+        </tr>
+    </table>
+
+    <p>
+        <b>Note:</b> Actual fuel consumed must be entered from measured
+        fuel consumption records. Total fuel, running hours and kWh
+        will be summarized automatically.
+    </p>
+
+    <hr>
+
+    <h3>REPORT PREPARED BY</h3>
+    <p>
+        Geremew Birhane<br>
+        Hatchery Maintenance Supervisor
+    </p>
+
+    <button type="button" onclick="saveTwoGeneratorFuelReport()">
+        SAVE WEEKLY REPORT
+    </button>
+
+    <button type="button" onclick="printTwoGeneratorFuelReport()">
+        PRINT WEEKLY REPORT
+    </button>
+
+    <p id="generatorFuelMessage"></p>
+
+</div>
+
+       
+
+            <label>Week Number:</label><br>
+            <input type="number" id="fuelWeekNo" min="1" max="52">
+            <br><br>
+
+            <label>Report Date:</label><br>
+            <input type="date" id="fuelReportDate">
+            <br><br>
+
+            <label>Generator:</label><br>
+            <select id="fuelGeneratorName">
+                <option value="">Select Generator</option>
+                <option value="Perkins">Perkins - 350 kVA</option>
+                <option value="Cummins 285.5">Cummins - 285.5 kVA</option>
+                <option value="Cummins 275">Cummins - 275 kVA</option>
+            </select>
+            <br><br>
+
+            <label>Starting Hour Meter Reading:</label><br>
+           <input
+    type="text"
+    id="fuelStartHour"
+    placeholder="Example: 479:49:05"
+> 
+            <br><br>
+
+            <label>Stopping Hour Meter Reading:</label><br>
+          <input
+    type="text"
+    id="fuelStopHour"
+    placeholder="Example: 482:15:30"
+>  
+            <br><br>
+
+            <label>Total Running Hours:</label><br>
+            <input
+    type="text"
+    id="fuelTotalRunHours"
+    readonly
+    placeholder="Automatic calculation"
+>
+            <br><br>
+
+            <label>Number of Starts / Stops:</label><br>
+            <input type="number" id="fuelStartStopCount" min="0">
+            <br><br>
+
+            <hr>
+            <h4>FUEL INFORMATION</h4>
+
+            <label>Technician Receiving Fuel:</label><br>
+            <input type="text" id="fuelTechnicianName">
+            <br><br>
+
+            <label>Fuel Issued (Litres):</label><br>
+            <input type="number" id="fuelIssued" min="0" step="0.01">
+            <br><br>
+
+            <label>Store Person Issuing Fuel:</label><br>
+            <input type="text" id="fuelStorePerson">
+            <br><br>
+
+            <label>Total Generator Fuel Consumed (Litres):</label><br>
+            <input type="number" id="fuelConsumed" min="0" step="0.01">
+            <br><br>
+
+            <label>Fuel Remaining in Main Storage Tanker (Litres):</label><br>
+            <input type="number" id="fuelTankerRemaining" min="0" step="0.01">
+            <br><br>
+
+            <hr>
+            <h4>GENERATOR SERVICE INFORMATION</h4>
+
+            <label>Last Service Hour Meter Reading:</label><br>
+            <input type="text" id="fuelServiceStartHour"
+       placeholder="Example: 479:49:05">
+            <br><br>
+
+            <label>Next Service Due Hour Meter Reading:</label><br>
+            <input type="text" id="fuelNextServiceHour" readonly
+       placeholder="Automatic service reminder">
+            <br><br>
+
+            <label>Oil Change Date:</label><br>
+            <input type="date" id="fuelOilServiceDate">
+            <br><br>
+
+            <label>Oil Filter Change Date:</label><br>
+            <input type="date" id="fuelOilFilterServiceDate">
+            <br><br>
+
+            <label>Fuel Filter Change Date:</label><br>
+            <input type="date" id="fuelFilterServiceDate">
+            <br><br>
+
+            <label>Air Cleaner Change Date:</label><br>
+            <input type="date" id="fuelAirCleanerServiceDate">
+            <br><br>
+
+            <label>Remarks:</label><br>
+            <textarea id="fuelRemarks"></textarea>
+            <br><br>
+
+            <hr>
+
+            <h4>REPORT PREPARED BY</h4>
+
+            <p>
+                Geremew Birhane<br>
+                Hatchery Maintenance Supervisor
+            </p>
+
+            <button type="button" onclick="saveGeneratorFuelReport()">
+                SAVE WEEKLY FUEL REPORT
+            </button>
+
+            <p id="generatorFuelMessage"></p>
+
+        </div>
+
+    </div>
+
+</div>
+
     </div>
 
 </div>
@@ -3328,6 +3653,735 @@ function openGeneratorPM() {
         behavior: "smooth"
     });
 }
+
+// ========================================
+// GENERATOR FUEL REPORT - HOUR CALCULATIONS
+// ========================================
+
+// Convert HH:MM:SS into seconds
+function fuelTimeToSeconds(value) {
+
+    const parts = value.trim().split(":");
+
+    if (parts.length !== 3) return null;
+
+    const hours = Number(parts[0]);
+    const minutes = Number(parts[1]);
+    const seconds = Number(parts[2]);
+
+    if (
+        !Number.isInteger(hours) ||
+        !Number.isInteger(minutes) ||
+        !Number.isInteger(seconds) ||
+        hours < 0 ||
+        minutes < 0 || minutes > 59 ||
+        seconds < 0 || seconds > 59
+    ) {
+        return null;
+    }
+
+    return hours * 3600 + minutes * 60 + seconds;
+}
+
+
+// Convert seconds into HH:MM:SS
+function fuelSecondsToTime(totalSeconds) {
+
+    const hours = Math.floor(totalSeconds / 3600);
+
+    const minutes = Math.floor(
+        (totalSeconds % 3600) / 60
+    );
+
+    const seconds = totalSeconds % 60;
+
+    return String(hours) + ":" +
+        String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0");
+}
+
+
+// Calculate generator running hours
+function calculateGeneratorFuelHours() {
+
+    const startValue =
+        document.getElementById("fuelStartHour").value;
+
+    const stopValue =
+        document.getElementById("fuelStopHour").value;
+
+    const totalField =
+        document.getElementById("fuelTotalRunHours");
+
+    const startSeconds = fuelTimeToSeconds(startValue);
+    const stopSeconds = fuelTimeToSeconds(stopValue);
+
+    if (startValue.trim() === "" || stopValue.trim() === "") {
+        totalField.value = "";
+        return;
+    }
+
+    if (startSeconds === null || stopSeconds === null) {
+        totalField.value = "";
+        return;
+    }
+
+    if (stopSeconds < startSeconds) {
+        totalField.value = "";
+        return;
+    }
+
+    const runningSeconds = stopSeconds - startSeconds;
+
+    totalField.value =
+        fuelSecondsToTime(runningSeconds);
+}
+
+
+// Automatically calculate when readings change
+document.getElementById("fuelStartHour")
+    .addEventListener("input", calculateGeneratorFuelHours);
+
+document.getElementById("fuelStopHour")
+    .addEventListener("input", calculateGeneratorFuelHours);
+
+// ========================================
+// SAVE WEEKLY GENERATOR FUEL REPORT
+// ========================================
+
+async function saveGeneratorFuelReport() {
+
+    const message = document.getElementById("generatorFuelMessage");
+
+    const weekNo = Number(document.getElementById("fuelWeekNo").value);
+    const reportDate = document.getElementById("fuelReportDate").value;
+
+    const generatorName = document.getElementById("fuelGeneratorName").value;
+
+    const startHour = document.getElementById("fuelStartHour").value.trim();
+    const stopHour = document.getElementById("fuelStopHour").value.trim();
+    const totalRunHours = document.getElementById("fuelTotalRunHours").value.trim();
+
+    const startStopCount = Number(document.getElementById("fuelStartStopCount").value || 0);
+
+    const technicianName = document.getElementById("fuelTechnicianName").value.trim();
+    const fuelIssued = Number(document.getElementById("fuelIssued").value || 0);
+    const storePerson = document.getElementById("fuelStorePerson").value.trim();
+
+    const fuelConsumed = Number(document.getElementById("fuelConsumed").value || 0);
+    const tankerRemaining = Number(document.getElementById("fuelTankerRemaining").value || 0);
+
+    const serviceStartHour = document.getElementById("fuelServiceStartHour").value.trim();
+    const nextServiceHour = document.getElementById("fuelNextServiceHour").value.trim();
+
+    const oilDate = document.getElementById("fuelOilServiceDate").value || null;
+    const oilFilterDate = document.getElementById("fuelOilFilterServiceDate").value || null;
+    const fuelFilterDate = document.getElementById("fuelFilterServiceDate").value || null;
+    const airCleanerDate = document.getElementById("fuelAirCleanerServiceDate").value || null;
+
+    const remarks = document.getElementById("fuelRemarks").value.trim();
+
+    if (!weekNo || weekNo < 1 || weekNo > 52) {
+        message.innerText = "Please enter a valid week number (1-52).";
+        return;
+    }
+
+    if (!reportDate || !generatorName) {
+        message.innerText = "Please select report date and generator.";
+        return;
+    }
+
+    if (!startHour || !stopHour || !totalRunHours) {
+        message.innerText = "Please enter valid starting and stopping hour readings.";
+        return;
+    }
+
+    const startSeconds = fuelTimeToSeconds(startHour);
+    const stopSeconds = fuelTimeToSeconds(stopHour);
+
+    if (startSeconds === null || stopSeconds === null || stopSeconds < startSeconds) {
+        message.innerText = "Invalid hour-meter readings. Use HH:MM:SS and ensure stopping reading is not lower.";
+        return;
+    }
+
+    if (fuelTimeToSeconds(totalRunHours) === null) {
+        message.innerText = "Invalid total running hours.";
+        return;
+    }
+
+    if (
+        startStopCount < 0 ||
+        fuelIssued < 0 ||
+        fuelConsumed < 0 ||
+        tankerRemaining < 0
+    ) {
+        message.innerText = "Fuel amounts and start/stop count cannot be negative.";
+        return;
+    }
+
+    if (!technicianName || !storePerson) {
+        message.innerText = "Please enter the technician and store person names.";
+        return;
+    }
+
+    const capacity = {
+        "Perkins": 350,
+        "Cummins 285.5": 285.5,
+        "Cummins 275": 275
+    }[generatorName];
+
+    const { data: userData, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !userData.user) {
+        message.innerText = "Please login again.";
+        return;
+    }
+
+    const reportRecord = {
+        week_no: weekNo,
+        report_date: reportDate,
+        generator_name: generatorName,
+        capacity_kva: capacity,
+
+        start_hour: startHour,
+        stop_hour: stopHour,
+        total_run_hours: totalRunHours,
+
+        start_stop_count: startStopCount,
+
+        technician_name: technicianName,
+        fuel_issued: fuelIssued,
+        store_person: storePerson,
+
+        fuel_consumed: fuelConsumed,
+        tanker_fuel_remaining: tankerRemaining,
+
+        oil_service_date: oilDate,
+        oil_filter_service_date: oilFilterDate,
+        fuel_filter_service_date: fuelFilterDate,
+        air_cleaner_service_date: airCleanerDate,
+
+        service_start_hour: serviceStartHour || null,
+        next_service_hour: nextServiceHour || null,
+
+        remarks: remarks,
+        created_by: userData.user.id
+    };
+
+    message.innerText = "Saving weekly generator fuel report...";
+
+    const { error } = await supabaseClient
+        .from("generator_fuel_reports")
+        .insert(reportRecord);
+
+    if (error) {
+        message.innerText = "SAVE ERROR: " + error.message;
+        console.error("Generator fuel report error:", error);
+        return;
+    }
+
+    message.innerText =
+        "Weekly generator fuel report saved successfully!";
+
+    alert("Generator fuel report saved successfully!");
+}
+
+// ==============================================
+// TWO-GENERATOR WEEKLY FUEL REPORT
+// ==============================================
+
+// Convert HH:MM:SS to seconds
+function fuelReportTimeToSeconds(value) {
+    const parts = String(value || "").trim().split(":");
+
+    if (parts.length !== 3) return null;
+
+    const h = Number(parts[0]);
+    const m = Number(parts[1]);
+    const s = Number(parts[2]);
+
+    if (
+        !Number.isInteger(h) ||
+        !Number.isInteger(m) ||
+        !Number.isInteger(s) ||
+        h < 0 || m < 0 || m > 59 ||
+        s < 0 || s > 59
+    ) return null;
+
+    return h * 3600 + m * 60 + s;
+}
+
+function fuelReportSecondsToTime(seconds) {
+    const h = Math.floor(seconds / 3600);
+    const m = Math.floor((seconds % 3600) / 60);
+    const s = seconds % 60;
+
+    return h + ":" +
+        String(m).padStart(2, "0") + ":" +
+        String(s).padStart(2, "0");
+}
+
+// Calculate one generator's running hours
+function calculateTwoGeneratorRow(number) {
+
+    const start = document.getElementById(
+        number === 1 ? "fuelStartHour" : "fuelStartHour2"
+    ).value;
+
+    const stop = document.getElementById(
+        number === 1 ? "fuelStopHour" : "fuelStopHour2"
+    ).value;
+
+    const total = document.getElementById(
+        number === 1 ? "fuelTotalRunHours" : "fuelTotalRunHours2"
+    );
+
+    const startSeconds = fuelReportTimeToSeconds(start);
+    const stopSeconds = fuelReportTimeToSeconds(stop);
+
+    if (
+        startSeconds === null ||
+        stopSeconds === null ||
+        stopSeconds < startSeconds
+    ) {
+        total.value = "";
+    } else {
+        total.value = fuelReportSecondsToTime(
+            stopSeconds - startSeconds
+        );
+    }
+
+    calculateTwoGeneratorTotals();
+}
+
+// Calculate combined totals
+function calculateTwoGeneratorTotals() {
+
+    const run1 = fuelReportTimeToSeconds(
+        document.getElementById("fuelTotalRunHours").value
+    );
+
+    const run2 = fuelReportTimeToSeconds(
+        document.getElementById("fuelTotalRunHours2").value
+    );
+
+    const fuel1 = Number(
+        document.getElementById("fuelConsumed").value || 0
+    );
+
+    const fuel2 = Number(
+        document.getElementById("fuelConsumed2").value || 0
+    );
+
+    const kwh1 =
+        Number(document.getElementById("fuelStopKwh").value || 0) -
+        Number(document.getElementById("fuelStartKwh").value || 0);
+
+    const kwh2 =
+        Number(document.getElementById("fuelStopKwh2").value || 0) -
+        Number(document.getElementById("fuelStartKwh2").value || 0);
+
+    const totalSeconds =
+        (run1 === null ? 0 : run1) +
+        (run2 === null ? 0 : run2);
+
+    document.getElementById("fuelCombinedRunHours").value =
+        fuelReportSecondsToTime(totalSeconds);
+
+    document.getElementById("fuelCombinedConsumed").value =
+        (fuel1 + fuel2).toFixed(2);
+
+    document.getElementById("fuelCombinedKwh").value =
+        (kwh1 + kwh2).toFixed(2);
+}
+
+// Load previous saved stopping readings
+async function loadPreviousGeneratorReadings(number) {
+
+    const nameId = number === 1
+        ? "fuelGeneratorName"
+        : "fuelGeneratorName2";
+
+    const hourId = number === 1
+        ? "fuelStartHour"
+        : "fuelStartHour2";
+
+    const kwhId = number === 1
+        ? "fuelStartKwh"
+        : "fuelStartKwh2";
+
+    const message = document.getElementById("generatorFuelMessage");
+
+    const generatorName =
+        document.getElementById(nameId).value;
+
+    const reportDate =
+        document.getElementById("fuelReportDate").value;
+
+    const startHour = document.getElementById(hourId);
+    const startKwh = document.getElementById(kwhId);
+
+    startHour.value = "";
+    startKwh.value = "";
+
+    if (!generatorName || !reportDate) {
+        startHour.readOnly = false;
+        startKwh.readOnly = false;
+        startHour.placeholder = "Enter first starting reading";
+        startKwh.placeholder = "Enter first starting kWh";
+        return;
+    }
+
+    message.innerText = "Loading previous week readings...";
+
+    const { data, error } = await supabaseClient
+        .from("generator_fuel_reports")
+        .select("stop_hour, stop_kwh, report_date")
+        .eq("generator_name", generatorName)
+        .lt("report_date", reportDate)
+        .order("report_date", { ascending: false })
+        .limit(1);
+
+    if (error) {
+        message.innerText =
+            "Could not load previous readings: " + error.message;
+        return;
+    }
+
+    if (data && data.length > 0) {
+
+        startHour.value = data[0].stop_hour || "";
+        startKwh.value = data[0].stop_kwh ?? "";
+
+        startHour.readOnly = true;
+        startKwh.readOnly = true;
+
+        message.innerText =
+            "Previous week readings loaded for " + generatorName;
+
+    } else {
+
+        startHour.readOnly = false;
+        startKwh.readOnly = false;
+
+        startHour.placeholder = "Enter first starting reading";
+        startKwh.placeholder = "Enter first starting kWh";
+
+        message.innerText =
+            "No previous report found. Enter initial starting readings.";
+    }
+
+    calculateTwoGeneratorRow(number);
+}
+
+// Save both generators
+async function saveTwoGeneratorFuelReport() {
+
+    const message =
+        document.getElementById("generatorFuelMessage");
+
+    const weekNo =
+        Number(document.getElementById("fuelWeekNo").value);
+
+    const reportDate =
+        document.getElementById("fuelReportDate").value;
+
+    const name1 =
+        document.getElementById("fuelGeneratorName").value;
+
+    const name2 =
+        document.getElementById("fuelGeneratorName2").value;
+
+    if (!weekNo || weekNo < 1 || weekNo > 53 || !reportDate) {
+        message.innerText = "Enter a valid week number and report date.";
+        return;
+    }
+
+    if (!name1 || !name2 || name1 === name2) {
+        message.innerText =
+            "Select two different generators.";
+        return;
+    }
+
+    const { data: userData, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !userData.user) {
+        message.innerText = "Please login again.";
+        return;
+    }
+
+    const generators = [
+        {
+            name: name1,
+            startHour: document.getElementById("fuelStartHour").value.trim(),
+            stopHour: document.getElementById("fuelStopHour").value.trim(),
+            totalRun: document.getElementById("fuelTotalRunHours").value.trim(),
+            startKwh: Number(document.getElementById("fuelStartKwh").value),
+            stopKwh: Number(document.getElementById("fuelStopKwh").value),
+            fuel: Number(document.getElementById("fuelConsumed").value),
+            count: Number(document.getElementById("fuelStartStopCount").value || 0)
+        },
+        {
+            name: name2,
+            startHour: document.getElementById("fuelStartHour2").value.trim(),
+            stopHour: document.getElementById("fuelStopHour2").value.trim(),
+            totalRun: document.getElementById("fuelTotalRunHours2").value.trim(),
+            startKwh: Number(document.getElementById("fuelStartKwh2").value),
+            stopKwh: Number(document.getElementById("fuelStopKwh2").value),
+            fuel: Number(document.getElementById("fuelConsumed2").value),
+            count: Number(document.getElementById("fuelStartStopCount2").value || 0)
+        }
+    ];
+
+    for (const g of generators) {
+
+        const start = fuelReportTimeToSeconds(g.startHour);
+        const stop = fuelReportTimeToSeconds(g.stopHour);
+
+        if (
+            start === null || stop === null ||
+            stop < start || !g.totalRun
+        ) {
+            message.innerText =
+                "Check starting and stopping hour readings for " + g.name;
+            return;
+        }
+
+        if (
+            !Number.isFinite(g.startKwh) ||
+            !Number.isFinite(g.stopKwh) ||
+            g.startKwh < 0 ||
+            g.stopKwh < g.startKwh ||
+            g.fuel < 0 || g.count < 0
+        ) {
+            message.innerText =
+                "Check kWh, fuel and start/stop count for " + g.name;
+            return;
+        }
+
+        const calculatedRun = fuelReportSecondsToTime(stop - start);
+
+        if (calculatedRun !== g.totalRun) {
+            message.innerText =
+                "Running hours calculation is incorrect for " + g.name;
+            return;
+        }
+    }
+
+    message.innerText = "Saving both generator reports...";
+
+    for (const g of generators) {
+
+        const capacity = {
+            "Perkins": 350,
+            "Cummins 285.5": 285.5,
+            "Cummins 275": 275
+        }[g.name];
+
+        const record = {
+            week_no: weekNo,
+            report_date: reportDate,
+            generator_name: g.name,
+            capacity_kva: capacity,
+            start_hour: g.startHour,
+            stop_hour: g.stopHour,
+            total_run_hours: g.totalRun,
+            start_kwh: g.startKwh,
+            stop_kwh: g.stopKwh,
+            total_kwh: g.stopKwh - g.startKwh,
+            start_stop_count: g.count,
+            fuel_consumed: g.fuel,
+            created_by: userData.user.id
+        };
+
+        // Update this week's record if it already exists.
+        const { data: existing, error: findError } =
+            await supabaseClient
+                .from("generator_fuel_reports")
+                .select("id")
+                .eq("week_no", weekNo)
+                .eq("report_date", reportDate)
+                .eq("generator_name", g.name)
+                .limit(1);
+
+        if (findError) {
+            message.innerText = "CHECK ERROR: " + findError.message;
+            return;
+        }
+
+        let result;
+
+        if (existing && existing.length > 0) {
+            result = await supabaseClient
+                .from("generator_fuel_reports")
+                .update(record)
+                .eq("id", existing[0].id);
+        } else {
+            result = await supabaseClient
+                .from("generator_fuel_reports")
+                .insert(record);
+        }
+
+        if (result.error) {
+            message.innerText =
+                "SAVE ERROR: " + result.error.message;
+            console.error(result.error);
+            return;
+        }
+    }
+
+    message.innerText =
+        "Both generator weekly reports saved successfully!";
+
+    alert("Both generator reports saved successfully!");
+}
+
+// Print weekly report
+async function printTwoGeneratorFuelReport() {
+
+    const weekNo =
+        document.getElementById("fuelWeekNo").value;
+
+    const reportDate =
+        document.getElementById("fuelReportDate").value;
+
+    const ids = [
+        "fuelGeneratorName", "fuelGeneratorName2",
+        "fuelStartHour", "fuelStopHour", "fuelTotalRunHours",
+        "fuelStartHour2", "fuelStopHour2", "fuelTotalRunHours2",
+        "fuelConsumed", "fuelConsumed2",
+        "fuelStartKwh", "fuelStopKwh",
+        "fuelStartKwh2", "fuelStopKwh2"
+    ];
+
+    for (const id of ids) {
+        if (!document.getElementById(id).value) {
+            alert("Please complete both generator readings before printing.");
+            return;
+        }
+    }
+
+    calculateTwoGeneratorTotals();
+
+    const fields = id =>
+        document.getElementById(id).value;
+
+    const reportWindow = window.open("", "_blank");
+
+    if (!reportWindow) {
+        alert("Please allow pop-ups to print the report.");
+        return;
+    }
+
+    reportWindow.document.write(`
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>Weekly Generator Fuel Consumption Report</title>
+            <style>
+                body { font-family: Arial; margin: 25px; color: black; }
+                h2, h3, p { text-align: center; }
+                table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+                th, td { border: 1px solid black; padding: 8px; text-align: center; }
+                th { background: #eeeeee; }
+                .signature { margin-top: 55px; }
+                @media print { button { display: none; } }
+            </style>
+        </head>
+        <body>
+            <h2>AGP POULTRY PLC</h2>
+            <h3>HATCHERY MAINTENANCE DEPARTMENT</h3>
+            <h3>WEEKLY GENERATOR FUEL CONSUMPTION REPORT</h3>
+            <p>Week Number: ${generatorEscape(weekNo)}
+            &nbsp;&nbsp; Report Date: ${generatorEscape(reportDate)}</p>
+
+            <table>
+                <tr>
+                    <th>Generator</th>
+                    <th>Start Hour</th>
+                    <th>Stop Hour</th>
+                    <th>Total Run Hour</th>
+                    <th>Fuel Consumed (L)</th>
+                    <th>Start kWh</th>
+                    <th>Stop kWh</th>
+                    <th>Total kWh</th>
+                </tr>
+                <tr>
+                    <td>${generatorEscape(fields("fuelGeneratorName"))}</td>
+                    <td>${generatorEscape(fields("fuelStartHour"))}</td>
+                    <td>${generatorEscape(fields("fuelStopHour"))}</td>
+                    <td>${generatorEscape(fields("fuelTotalRunHours"))}</td>
+                    <td>${generatorEscape(fields("fuelConsumed"))}</td>
+                    <td>${generatorEscape(fields("fuelStartKwh"))}</td>
+                    <td>${generatorEscape(fields("fuelStopKwh"))}</td>
+                    <td>${(Number(fields("fuelStopKwh")) - Number(fields("fuelStartKwh"))).toFixed(2)}</td>
+                </tr>
+                <tr>
+                    <td>${generatorEscape(fields("fuelGeneratorName2"))}</td>
+                    <td>${generatorEscape(fields("fuelStartHour2"))}</td>
+                    <td>${generatorEscape(fields("fuelStopHour2"))}</td>
+                    <td>${generatorEscape(fields("fuelTotalRunHours2"))}</td>
+                    <td>${generatorEscape(fields("fuelConsumed2"))}</td>
+                    <td>${generatorEscape(fields("fuelStartKwh2"))}</td>
+                    <td>${generatorEscape(fields("fuelStopKwh2"))}</td>
+                    <td>${(Number(fields("fuelStopKwh2")) - Number(fields("fuelStartKwh2"))).toFixed(2)}</td>
+                </tr>
+                <tr>
+                    <th colspan="3">BOTH GENERATORS TOTAL</th>
+                    <th>${generatorEscape(fields("fuelCombinedRunHours"))}</th>
+                    <th>${generatorEscape(fields("fuelCombinedConsumed"))}</th>
+                    <th colspan="2">Total kWh Used</th>
+                    <th>${generatorEscape(fields("fuelCombinedKwh"))}</th>
+                </tr>
+            </table>
+
+            <div class="signature">
+                <p style="text-align:left;">
+                    Prepared By: Geremew Birhane<br>
+                    Hatchery Maintenance Supervisor
+                </p>
+                <p style="text-align:left;">Signature: ____________________</p>
+                <p style="text-align:left;">Approved By: ____________________</p>
+            </div>
+            <script>
+                window.onload = function() { window.print(); };
+            <\/script>
+        </body>
+        </html>
+    `);
+
+    reportWindow.document.close();
+}
+
+// Connect form controls to automatic calculations
+document.getElementById("fuelStopHour")
+    .addEventListener("input", () => calculateTwoGeneratorRow(1));
+
+document.getElementById("fuelStopHour2")
+    .addEventListener("input", () => calculateTwoGeneratorRow(2));
+
+[
+    "fuelConsumed", "fuelConsumed2",
+    "fuelStopKwh", "fuelStopKwh2"
+].forEach(id => {
+    document.getElementById(id)
+        .addEventListener("input", calculateTwoGeneratorTotals);
+});
+
+// Load previous readings when generator or report date changes
+document.getElementById("fuelGeneratorName")
+    .addEventListener("change", () => loadPreviousGeneratorReadings(1));
+
+document.getElementById("fuelGeneratorName2")
+    .addEventListener("change", () => loadPreviousGeneratorReadings(2));
+
+document.getElementById("fuelReportDate")
+    .addEventListener("change", () => {
+        loadPreviousGeneratorReadings(1);
+        loadPreviousGeneratorReadings(2);
+    });
 
 const chickMasterItems = {
 
