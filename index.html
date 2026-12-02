@@ -9,7 +9,7 @@
 </head>
 
 <body>
-<div id="loginSection">
+<div id="loginSection" style="display:block;">
 
     <h2>AGP Maintenance Login</h2>
     <label>Email:</label><br>
@@ -76,6 +76,17 @@
 </button>
 <button onclick="goToSection('petersimeHatcherSection')">
     Petersime Hatcher
+</button>
+
+<button onclick="goToSection('petersimeSetterSection')">
+    Petersime Setter
+</button>
+<button onclick="
+    goToSection('technicianPMScheduleSection');
+    loadTechnicianPMUsers();
+    loadTechnicianPMSchedules();
+">
+    Technician PM Schedule
 </button>
     <button onclick="logoutUser()">
         Logout
@@ -538,6 +549,263 @@
 <div id="petersimeHatcherHistory">
 
     Loading Petersime inspection history...
+
+</div>
+
+<!-- PETERSIME SETTER INSPECTION -->
+
+<div id="petersimeSetterSection" style="display:none;">
+
+    <hr>
+
+    <h2 style="text-align:center;">AGP POULTRY PLC</h2>
+
+    <h3 style="text-align:center;">PETERSIME SETTER</h3>
+
+    <h3 style="text-align:center;">
+        PREVENTIVE MAINTENANCE INSPECTION
+    </h3>
+
+    <hr style="
+        border:none;
+        border-top:3px solid #1f4e79;
+        margin:15px 0 20px 0;
+    ">
+
+    <div style="
+        background:#f0f6fc;
+        border:1px solid #c5d9ed;
+        border-radius:10px;
+        padding:15px;
+        margin:15px 0;
+    ">
+
+        <h3 style="color:#1f4e79;">INSPECTION INFORMATION</h3>
+
+        <label>Machine Number:</label><br>
+        <input type="text" id="petersimeSetterMachineNo"
+               placeholder="Enter setter machine number"
+               style="width:100%;box-sizing:border-box;">
+        <br><br>
+
+        <label>Inspection Frequency:</label><br>
+        <select id="petersimeSetterFrequency"
+                onchange="loadPetersimeSetterChecklist()"
+                style="width:100%;box-sizing:border-box;">
+            <option value="">Select Frequency</option>
+            <option value="Daily">Daily</option>
+            <option value="Weekly">Weekly</option>
+            <option value="Monthly">Monthly</option>
+            <option value="3 Months">3 Months</option>
+            <option value="6 Months">6 Months</option>
+        </select>
+        <br><br>
+
+        <label>Inspection Date:</label><br>
+        <input type="date" id="petersimeSetterDate"
+               style="width:100%;box-sizing:border-box;">
+        <br><br>
+
+        <label>Week Number:</label><br>
+        <select id="petersimeSetterWeek"
+                style="width:100%;box-sizing:border-box;">
+            <option value="">Select Week Number</option>
+        </select>
+        <br><br>
+
+        <label>Inspection Day (Daily only):</label><br>
+        <select id="petersimeSetterDay"
+                onchange="loadPetersimeSetterChecklist()"
+                style="width:100%;box-sizing:border-box;">
+            <option value="">Select Inspection Day</option>
+            <option value="0">Monday</option>
+            <option value="1">Tuesday</option>
+            <option value="2">Wednesday</option>
+            <option value="3">Thursday</option>
+            <option value="4">Friday</option>
+            <option value="5">Saturday</option>
+        </select>
+        <br><br>
+
+        <label>Checked By:</label><br>
+        <input type="text" id="petersimeSetterCheckedBy"
+               placeholder="Enter inspector name"
+               style="width:100%;box-sizing:border-box;">
+        <br><br>
+
+        <label>Checker Signature:</label><br>
+        <input type="text" id="petersimeSetterCheckedSignature"
+               placeholder="Enter signature"
+               style="width:100%;box-sizing:border-box;">
+
+    </div>
+
+    <hr>
+
+    <div id="petersimeSetterChecklist">
+        Select inspection frequency to load checklist.
+    </div>
+
+    <hr>
+
+    <div style="
+        background:#f0f6fc;
+        border:1px solid #c5d9ed;
+        border-radius:10px;
+        padding:15px;
+        margin:15px 0;
+    ">
+
+        <h3 style="color:#1f4e79;">APPROVAL INFORMATION</h3>
+
+        <label>Approved By:</label><br>
+        <input type="text" id="petersimeSetterApprovedBy"
+               placeholder="Enter approver name"
+               style="width:100%;box-sizing:border-box;">
+        <br><br>
+
+        <label>Approver Signature:</label><br>
+        <input type="text" id="petersimeSetterApprovedSignature"
+               placeholder="Enter signature"
+               style="width:100%;box-sizing:border-box;">
+
+    </div>
+
+    <button type="button"
+            onclick="savePetersimeSetterInspection()"
+            style="
+                width:100%;
+                background:#1f4e79;
+                color:white;
+                padding:14px;
+                border:none;
+                border-radius:8px;
+                font-size:16px;
+                font-weight:bold;
+                cursor:pointer;
+            ">
+        SAVE PETERSIME SETTER INSPECTION
+    </button>
+
+    <p id="petersimeSetterMessage"></p>
+
+    <hr style="border-top:3px solid #1f4e79;">
+
+    <h3 style="text-align:center;color:#1f4e79;">
+        PETERSIME SETTER INSPECTION HISTORY
+    </h3>
+
+    <div id="petersimeSetterInspectionHistory">
+    <button type="button"
+    onclick="loadPetersimeSetterInspectionHistory()">
+    REFRESH INSPECTION HISTORY
+</button>
+        No setter inspection records loaded.
+    </div>
+
+</div>
+
+<script>
+    (function () {
+        const weekSelect =
+            document.getElementById("petersimeSetterWeek");
+
+        for (let i = 1; i <= 52; i++) {
+            const option = document.createElement("option");
+            option.value = i;
+            option.textContent = "Week " + i;
+            weekSelect.appendChild(option);
+        }
+    })();
+</script>
+
+<!-- END PETERSIME SETTER INSPECTION -->
+
+<!-- TECHNICIAN PREVENTIVE MAINTENANCE SCHEDULE -->
+
+<div id="technicianPMScheduleSection" style="display:none;">
+
+    <hr>
+
+    <h2 style="text-align:center;color:#1f4e79;">
+        AGP POULTRY PLC
+    </h2>
+
+    <h3 style="text-align:center;">
+        TECHNICIAN PREVENTIVE MAINTENANCE SCHEDULE
+    </h3>
+
+    <hr>
+
+    <h3>CREATE MAINTENANCE SCHEDULE</h3>
+
+    <label>Equipment Name:</label><br>
+    <input type="text" id="techPMEquipment"
+        placeholder="Example: Petersime Setter">
+    <br><br>
+
+    <label>Machine Number:</label><br>
+    <input type="text" id="techPMMachineNo"
+        placeholder="Example: PS-01">
+    <br><br>
+
+    <label>Maintenance Activity:</label><br>
+    <textarea id="techPMActivity"
+        placeholder="Enter maintenance activity"></textarea>
+    <br><br>
+
+    <label>Maintenance Frequency:</label><br>
+    <select id="techPMFrequency">
+        <option value="">Select Frequency</option>
+        <option>Daily</option>
+        <option>Weekly</option>
+        <option>Monthly</option>
+        <option>3 Months</option>
+        <option>6 Months</option>
+        <option>Yearly</option>
+    </select>
+    <br><br>
+
+    <label>Planned Maintenance Date:</label><br>
+    <input type="date" id="techPMPlannedDate">
+    <br><br>
+
+    <label>Assigned Technician:</label><br>
+    <select id="techPMAssignedTechnician">
+        <option value="">Loading technicians...</option>
+    </select>
+    <br><br>
+
+    <label>Planned Start Date:</label><br>
+    <input type="date" id="techPMStartDate">
+    <br><br>
+
+    <label>Planned Completion Date:</label><br>
+    <input type="date" id="techPMCompletionDate">
+    <br><br>
+
+    <label>Supervisor Name:</label><br>
+    <input type="text" id="techPMSupervisor"
+        placeholder="Supervisor name">
+    <br><br>
+
+    <button type="button" onclick="saveTechnicianPMSchedule()"
+        style="background:#1f4e79;color:white;padding:12px;border:0;border-radius:5px;">
+        SAVE MAINTENANCE SCHEDULE
+    </button>
+
+    <p id="techPMScheduleMessage"></p>
+
+    <hr>
+
+    <h3>PREVENTIVE MAINTENANCE SCHEDULE HISTORY</h3>
+
+    <button type="button"
+        onclick="loadTechnicianPMSchedules()">
+        REFRESH SCHEDULE
+    </button>
+
+    <div id="techPMScheduleHistory"></div>
 
 </div>
 
@@ -1228,7 +1496,8 @@ const supabaseClient =
         SUPABASE_URL,
         SUPABASE_KEY
     );
- async function loginUser() {
+ 
+async function loginUser() {
 
     const email =
         document.getElementById("loginEmail").value.trim();
@@ -1239,10 +1508,12 @@ const supabaseClient =
     const message =
         document.getElementById("loginMessage");
 
-    if (email === "" || password === "") {
+    if (!email || !password) {
         message.innerText = "Please enter email and password.";
         return;
     }
+
+    message.innerText = "Checking login...";
 
     const { data, error } =
         await supabaseClient.auth.signInWithPassword({
@@ -1250,18 +1521,41 @@ const supabaseClient =
             password: password
         });
 
-    if (error) {
-        message.innerText =
-            "LOGIN ERROR: " + error.message;
+    if (error || !data.user) {
 
-        console.log(error);
+        message.innerText =
+            "LOGIN ERROR: " +
+            (error ? error.message : "Invalid login.");
+
         return;
     }
+
+    // VERIFY ACTIVE USER PROFILE
+    const { data: profile, error: profileError } =
+        await supabaseClient
+            .from("profiles")
+            .select("id, full_name, role, active")
+            .eq("id", data.user.id)
+            .single();
+
+    if (profileError || !profile || profile.active !== true) {
+
+        await supabaseClient.auth.signOut();
+
+        message.innerText =
+            "ACCESS DENIED: Your account is not active or approved.";
+
+        return;
+    }
+
+    // STORE LOGGED-IN PROFILE
+    window.currentUserProfile = profile;
 
     message.innerText = "Login successful!";
 
     showApp();
 }
+
 async function resetPassword() {
 
     const email =
@@ -1455,7 +1749,17 @@ petersimeHatcherSection: [
     "manager",
     "admin"
 ],
-
+petersimeSetterSection: [
+    "supervisor",
+    "technician",
+    "manager",
+    "admin"
+],
+technicianPMScheduleSection: [
+    "supervisor",
+    "manager",
+    "admin"
+],
 };
 
     // Show or hide dashboard sections
@@ -2944,8 +3248,45 @@ async function deleteWeeklyReport(id) {
 
 
 
+
 async function goToSection(sectionId) {
 
+    // SECURITY CHECK: VERIFY LOGIN
+    const { data: userData, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !userData.user) {
+
+        document.getElementById("loginSection").style.display = "block";
+        document.getElementById("appSection").style.display = "none";
+
+        alert("ACCESS DENIED. Please log in first.");
+        return;
+    }
+
+    // VERIFY ACTIVE PROFILE
+    const { data: profile, error: profileError } =
+        await supabaseClient
+            .from("profiles")
+            .select("id, full_name, role, active")
+            .eq("id", userData.user.id)
+            .single();
+
+    if (profileError || !profile || profile.active !== true) {
+
+        await supabaseClient.auth.signOut();
+
+        document.getElementById("loginSection").style.display = "block";
+        document.getElementById("appSection").style.display = "none";
+
+        alert("Your account is not authorized.");
+        return;
+    }
+
+    currentUserProfile = profile;
+    currentUserRole = profile.role.toLowerCase();
+
+    // FIND SELECTED SECTION
     const section = document.getElementById(sectionId);
 
     if (!section) {
@@ -2954,21 +3295,19 @@ async function goToSection(sectionId) {
         return;
     }
 
-    // Hide all three inspection sections
+    // HIDE OTHER INSPECTION SECTIONS
     document.getElementById("chickMasterSection").style.display = "none";
-
     document.getElementById("chickHatcherSection").style.display = "none";
-
     document.getElementById("petersimeHatcherSection").style.display = "none";
 
-    // Open selected section
+    // OPEN SELECTED SECTION
     section.style.display = "block";
 
     section.scrollIntoView({
         behavior: "smooth"
     });
 
-    // Manager decisions
+    // MANAGER DECISIONS
     if (
         sectionId.toLowerCase().includes("manager") ||
         sectionId.toLowerCase().includes("approval")
@@ -2976,21 +3315,22 @@ async function goToSection(sectionId) {
         await showManagerDecisions();
     }
 
-    // Chick Master Setter history
+    // CHICK MASTER SETTER HISTORY
     if (sectionId === "chickMasterSection") {
         await loadChickInspectionHistory();
     }
 
-    // Chick Master Hatcher history
+    // CHICK MASTER HATCHER HISTORY
     if (sectionId === "chickHatcherSection") {
         await loadChickHatcherInspectionHistory();
     }
 
-    // Petersime Hatcher history
+    // PETERSIME HATCHER HISTORY
     if (sectionId === "petersimeHatcherSection") {
         await loadPetersimeHatcherInspectionHistory();
     }
 }
+
 
 async function logoutUser() {
     const { error } = await supabaseClient.auth.signOut();
@@ -3997,82 +4337,93 @@ function calculateTwoGeneratorTotals() {
 }
 
 // Load previous saved stopping readings
+
 async function loadPreviousGeneratorReadings(number) {
 
-    const nameId = number === 1
-        ? "fuelGeneratorName"
-        : "fuelGeneratorName2";
-
-    const hourId = number === 1
-        ? "fuelStartHour"
-        : "fuelStartHour2";
-
-    const kwhId = number === 1
-        ? "fuelStartKwh"
-        : "fuelStartKwh2";
-
-    const message = document.getElementById("generatorFuelMessage");
-
     const generatorName =
-        document.getElementById(nameId).value;
+        document.getElementById(
+            number === 1
+                ? "fuelGeneratorName"
+                : "fuelGeneratorName2"
+        ).value;
 
     const reportDate =
         document.getElementById("fuelReportDate").value;
 
-    const startHour = document.getElementById(hourId);
-    const startKwh = document.getElementById(kwhId);
+    if (!generatorName || !reportDate) return;
 
-    startHour.value = "";
-    startKwh.value = "";
+    const initialReadings = {
+        "Cummins - 275 kVA": {
+            startHour: "479:49:05",
+            startKwh: 42496,
+            startCount: 1209
+        },
+        "Cummins - 285.5 kVA": {
+            startHour: "7011:55:48",
+            startKwh: 504433,
+            startCount: 2465
+        }
+    };
 
-    if (!generatorName || !reportDate) {
-        startHour.readOnly = false;
-        startKwh.readOnly = false;
-        startHour.placeholder = "Enter first starting reading";
-        startKwh.placeholder = "Enter first starting kWh";
-        return;
-    }
+    const startHourId =
+        number === 1 ? "fuelStartHour" : "fuelStartHour2";
 
-    message.innerText = "Loading previous week readings...";
+    const startKwhId =
+        number === 1 ? "fuelStartKwh" : "fuelStartKwh2";
+
+    const countId =
+        number === 1 ? "fuelStartStopCount" : "fuelStartStopCount2";
+
+    const startHourInput = document.getElementById(startHourId);
+    const startKwhInput = document.getElementById(startKwhId);
+    const countInput = document.getElementById(countId);
 
     const { data, error } = await supabaseClient
         .from("generator_fuel_reports")
-        .select("stop_hour, stop_kwh, report_date")
+        .select("stop_hour, stop_kwh, report_date, start_stop_count")
         .eq("generator_name", generatorName)
         .lt("report_date", reportDate)
         .order("report_date", { ascending: false })
         .limit(1);
 
     if (error) {
-        message.innerText =
-            "Could not load previous readings: " + error.message;
+        console.error("Previous generator reading error:", error);
         return;
     }
 
     if (data && data.length > 0) {
 
-        startHour.value = data[0].stop_hour || "";
-        startKwh.value = data[0].stop_kwh ?? "";
+        startHourInput.value = data[0].stop_hour || "";
+        startKwhInput.value = data[0].stop_kwh ?? "";
 
-        startHour.readOnly = true;
-        startKwh.readOnly = true;
-
-        message.innerText =
-            "Previous week readings loaded for " + generatorName;
+        startHourInput.readOnly = true;
+        startKwhInput.readOnly = true;
 
     } else {
 
-        startHour.readOnly = false;
-        startKwh.readOnly = false;
+        const initial = initialReadings[generatorName];
 
-        startHour.placeholder = "Enter first starting reading";
-        startKwh.placeholder = "Enter first starting kWh";
+        if (initial) {
+            startHourInput.value = initial.startHour;
+            startKwhInput.value = initial.startKwh;
 
-        message.innerText =
-            "No previous report found. Enter initial starting readings.";
+            if (countInput) {
+                countInput.value = initial.startCount;
+            }
+
+            startHourInput.readOnly = true;
+            startKwhInput.readOnly = true;
+        } else {
+            startHourInput.value = "";
+            startKwhInput.value = "";
+
+            startHourInput.readOnly = false;
+            startKwhInput.readOnly = false;
+        }
     }
 
     calculateTwoGeneratorRow(number);
+    calculateTwoGeneratorTotals();
 }
 
 // Save both generators
@@ -4383,6 +4734,1163 @@ document.getElementById("fuelReportDate")
         loadPreviousGeneratorReadings(2);
     });
 
+// ==========================================
+// PETERSIME SETTER CHECKLIST DATA
+// Source: Petersime setter o.xlsx
+// ==========================================
+
+const petersimeSetterItems = {
+
+    Daily: [
+        ["DOORS", "Cleanliness"],
+        ["DOORS", "Seals condition"],
+        ["DOORS", "Hinges condition"],
+        ["DOORS", "Latches operation"],
+        ["DOORS", "Smooth opening & closing"],
+
+        ["Ventilation dumper", "Cleanliness"],
+        ["Ventilation dumper", "Proper operation"],
+
+        ["PROBES", "Probe cleanliness"],
+        ["PROBES", "Clips & wicks condition"],
+        ["PROBES", "Temperature reading within set range"],
+        ["PROBES", "Humidity reading within set range"],
+
+        ["Humidity", "Check water leaks"],
+        ["Humidity", "Check water level"],
+        ["Humidity", "check humidifir motor"],
+
+        ["Fan", "Check big fan belt"],
+        ["Fan", "Abnormal motor noise"],
+
+        ["Turning", "Turning operation normal"],
+
+        ["Alarm", "Alarm functional (test)"]
+    ],
+
+    Weekly: [
+        ["VENTILATION SYSTEM", "Internal cleanliness of ventilation components"],
+        ["VENTILATION SYSTEM", "Damper actuator operation"],
+        ["VENTILATION SYSTEM", "Correct damper movement and positioning"],
+
+        ["Fan & Airflow System", "Clean fan blades and safety guards"],
+        ["Fan & Airflow System", "Fan motor bearings condition (noise / overheating)"],
+        ["Fan & Airflow System", "Correct rotation direction"],
+
+        ["Electrical System", "All Electrical Controllers functioning properly"],
+        ["Electrical System", "Power supply stable"],
+        ["Electrical System", "Control panel clean and dry"],
+        ["Electrical System", "Terminal connections tight (power & control)"],
+        ["Electrical System", "Indicator lamps and switches functional"],
+        ["Electrical System", "Earthing (grounding) verified"],
+
+        ["Humidification System", "Humidity filter clean"],
+        ["Humidification System", "Spray nozzles operating properly"],
+        ["Humidification System", "Humidifier sensor functioning"],
+        ["Humidification System", "solenoid valve Cleaness and oprating properly"],
+
+        ["Cooling system", "Chilled water circulation With normal Temp and pressure"],
+        ["Cooling system", "Cooling Solenoid operation"],
+        ["Cooling system", "Cooling filter clean and seals intact"],
+        ["Cooling system", "No water leakage in cooling lines"],
+        ["Cooling system", "Return piping clean"],
+
+        ["Heating system", "Heater connections secure"],
+        ["Heating system", "Probe condition intact"],
+        ["Heating system", "Over-temperature protection checked"],
+        ["Heating system", "SSR operation (Zone 1 & Zone 2)"],
+
+        ["Turning system", "Turning angle approx. 43° ± 2° both directions"],
+        ["Turning system", "Gear motor condition and lubrication"],
+        ["Turning system", "Automatic and horizontal operation normal"],
+        ["Turning system", "Chain tension and lubrication"],
+        ["Turning system", "Micro-switch operation"],
+        ["Turning system", "Tray frame cams wear condition"]
+    ],
+
+    Monthly: [
+        ["Sensors & Controls", "Check sensor wiring & connections and tight"],
+        ["Sensors & Controls", "Verify temperature & humidity accuracy with calibrated reference"],
+        ["Sensors & Controls", "Inspect probe placement & cleanliness"],
+        ["Sensors & Controls", "Test alarms (High/Low Temp, Humidity, Power Fail)"],
+
+        ["Heating System", "Inspect heaters for damage or hotspots"],
+        ["Heating System", "Measure heater current draw"],
+        ["Heating System", "Clean heater surfaces"],
+
+        ["Cabinet & Insulation", "Inspect door gaskets (seal integrity)"],
+        ["Cabinet & Insulation", "Check panel joints for air leaks"],
+        ["Cabinet & Insulation", "Verify door latches alignment"],
+
+        ["Cooling system", "Check drain line (no flow when cooling OFF)"],
+        ["Cooling system", "Check solenoid valves operation (open/close)"],
+        ["Cooling system", "Inspect pipes & fittings for leaks"],
+        ["Cooling system", "Verify water flow rate"],
+        ["Cooling system", "Clean strainers/filters"],
+
+        ["TURNING", "Test limit switches"],
+        ["TURNING", "Check turning angle & synchronization"],
+        ["TURNING", "Verify motor & gearbox condition"],
+
+        ["Electrical", "Measure supply voltage"],
+        ["Electrical", "Ensure cleanliness all electrical panels and close covers"],
+        ["Electrical", "Inspect terminals for tightness"],
+        ["Electrical", "Check grounding/earthing installation"],
+
+        ["Humidity", "Clean water filters"],
+        ["Humidity", "Inspect lines for leaks"],
+        ["Humidity", "Check solenoid Valve"],
+        ["Humidity", "Verify Humidifir pump and spray Nozzel Quality"],
+
+        ["Air System", "Clean inlet air damper"],
+        ["Air System", "Check outlet damper operation"],
+        ["Air System", "Inspect circulation fans and blades cleaness"],
+        ["Air System", "Check fan motor current"],
+        ["Air System", "Verify airflow uniformity"]
+    ],
+
+    "3 Months": [
+        ["FAN & AIR SYSTEM", "Frame condition & cleanliness (no dust, corrosion)"],
+        ["FAN & AIR SYSTEM", "Blade balance & vibration (no abnormal vibration)"],
+        ["FAN & AIR SYSTEM", "Motor current and speed (within rated amps)"],
+        ["FAN & AIR SYSTEM", "Bearing condition (noise, heat, lubrication)"],
+        ["FAN & AIR SYSTEM", "Mounting bolts tightness (no looseness)"],
+        ["FAN & AIR SYSTEM", "Belt condition and tension"],
+        ["FAN & AIR SYSTEM", "Airflow direction & uniformity (no blockage, even distribution)"],
+
+        ["HEATING SYSTEM", "Heater condition (no damage, clean surface)"],
+        ["HEATING SYSTEM", "Current draw (within specified range)"],
+        ["HEATING SYSTEM", "Wiring condition (no burns, loose or damaged wires)"],
+        ["HEATING SYSTEM", "Safety cutout test (trips correctly)"],
+
+        ["COOLING & HUMIDITY SYSTEM", "Water temperature and pressure (within set range)"],
+        ["COOLING & HUMIDITY SYSTEM", "Valve operation (opens/closes properly)"],
+        ["COOLING & HUMIDITY SYSTEM", "Strainers & filters (clean, no blockage)"],
+        ["COOLING & HUMIDITY SYSTEM", "Cooling coils (clean, no leaks)"],
+        ["COOLING & HUMIDITY SYSTEM", "Drain system (no blockage, proper flow)"],
+
+        ["STRUCTURE & SEALS", "Panels & joints (no gaps, properly sealed)"],
+        ["STRUCTURE & SEALS", "Sealants condition (no cracks or damage)"],
+        ["STRUCTURE & SEALS", "Floor condition (clean, no damage)"],
+        ["STRUCTURE & SEALS", "Exhaust system (working properly)"],
+
+        ["ELECTRICAL SYSTEM", "Control panel cleanliness (dust-free, no condensation)"],
+        ["ELECTRICAL SYSTEM", "Terminal tightness (no loose connections)"],
+        ["ELECTRICAL SYSTEM", "Contactors & relays (no burning, proper operation)"],
+        ["ELECTRICAL SYSTEM", "Grounding (proper and secure)"],
+
+        ["CONTROL & SAFETY", "Sensor calibration (within tolerance)"],
+        ["CONTROL & SAFETY", "Alarm system (functional and audible)"],
+        ["CONTROL & SAFETY", "Safety devices (all working properly)"],
+
+        ["MECHANICAL HANDLING", "Setter trolley (smooth movement, no damage)"],
+        ["MECHANICAL HANDLING", "Tracks & wheels (aligned, no wear)"],
+        ["MECHANICAL HANDLING", "Alignment (machine properly aligned)"]
+    ],
+
+    "6 Months": [
+        ["Temperature Control System", "Check temperature uniformity across chamber"],
+        ["Temperature Control System", "Inspect heaters for proper operation"],
+        ["Temperature Control System", "Verify over-temperature protection"],
+        ["Temperature Control System", "Inspect sensor wiring and mounting"],
+        ["Temperature Control System", "Test temperature alarms"],
+
+        ["Humidity System", "Clean water lines and spray nozzles"],
+        ["Humidity System", "Remove scale, algae, biofilm"],
+        ["Humidity System", "Inspect solenoid valves and pumps"],
+        ["Humidity System", "Verify humidity alarms"],
+
+        ["Ventilation System", "Clean air inlet and outlet lines"],
+        ["Ventilation System", "Check airflow uniformity across trays"],
+        ["Ventilation System", "Clean or replace filters (if installed)"],
+
+        ["Fans Motor", "Check vibration and abnormal noise"],
+        ["Fans Motor", "Inspect fan blade balance"],
+        ["Fans Motor", "Lubricate bearings (if applicable)"],
+        ["Fans Motor", "Replace worn bearings or fans"],
+        ["Fans Motor", "Check fan motor current draw ⚡"],
+
+        ["Egg Turning System", "Inspect turning motor and gearbox"],
+        ["Egg Turning System", "Check chains tension"],
+        ["Egg Turning System", "Lubricate moving parts"],
+        ["Egg Turning System", "Verify turning angle and cycle timing"],
+        ["Egg Turning System", "Inspect limit switches and sensors"],
+
+        ["Mechanical Components", "Full lubrication of moving parts"],
+        ["Mechanical Components", "Inspect shafts, couplings, and alignment"],
+        ["Mechanical Components", "Inspect structural frame"],
+        ["Mechanical Components", "Tighten loose bolts and fasteners"],
+        ["Mechanical Components", "Check insulation panels condition"],
+
+        ["Door & Sealing System", "Inspect door gaskets for wear or leaks"],
+        ["Door & Sealing System", "Replace weak or damaged seals"],
+        ["Door & Sealing System", "Check door alignment"],
+
+        ["Electrical System", "Measure motor current (load check)"],
+        ["Electrical System", "Inspect power cables for aging or damage"],
+        ["Electrical System", "Tighten terminals in control panel"],
+        ["Electrical System", "Inspect contactors and relays"],
+        ["Electrical System", "Check grounding/earthing"],
+        ["Electrical System", "Inspect panel cooling fans and filters"],
+        ["Electrical System", "Perform insulation resistance test (if required)"],
+
+        ["Safety Systems", "Test emergency stop buttons"],
+        ["Safety Systems", "Inspect safety interlocks"],
+        ["Safety Systems", "Check over-temperature cutoff devices"]
+    ]
+};
+
+
+// ==========================================
+// LOAD PETERSIME SETTER CHECKLIST
+// ==========================================
+
+function loadPetersimeSetterChecklist() {
+
+    const frequency = document.getElementById(
+        "petersimeSetterFrequency"
+    ).value;
+
+    const container = document.getElementById(
+        "petersimeSetterChecklist"
+    );
+
+    const daySelect = document.getElementById(
+        "petersimeSetterDay"
+    );
+
+    if (!frequency) {
+        container.innerHTML =
+            "Select inspection frequency to load checklist.";
+        return;
+    }
+
+    if (frequency === "Daily" && daySelect.value === "") {
+        container.innerHTML =
+            "<p style='color:#b45309;font-weight:bold;'>Please select an inspection day (Monday–Saturday).</p>";
+        return;
+    }
+
+    const items = petersimeSetterItems[frequency];
+
+    if (!items || items.length === 0) {
+        container.innerHTML = "No checklist items found.";
+        return;
+    }
+
+    const dayNames = [
+        "Monday", "Tuesday", "Wednesday",
+        "Thursday", "Friday", "Saturday"
+    ];
+
+    const selectedDay = frequency === "Daily"
+        ? dayNames[Number(daySelect.value)]
+        : "";
+
+    let html = `
+        <h3 style="text-align:center;color:#1f4e79;">
+            PETERSIME SETTER ${frequency.toUpperCase()} INSPECTION
+        </h3>
+    `;
+
+    if (frequency === "Daily") {
+        html += `
+            <h4 style="text-align:center;">
+                Inspection Day: ${selectedDay}
+            </h4>
+        `;
+    }
+
+    html += `
+        <div style="overflow-x:auto;">
+        <table style="
+            width:100%;
+            border-collapse:collapse;
+            min-width:650px;
+        ">
+        <thead>
+            <tr style="background:#1f4e79;color:white;">
+                <th style="padding:10px;border:1px solid #ccc;">No.</th>
+                <th style="padding:10px;border:1px solid #ccc;">Inspection Category / Description</th>
+                <th style="padding:10px;border:1px solid #ccc;">Status</th>
+                <th style="padding:10px;border:1px solid #ccc;">Action Performed / Remarks</th>
+            </tr>
+        </thead>
+        <tbody>
+    `;
+
+    let previousCategory = "";
+
+    items.forEach((item, index) => {
+
+        const category = item[0];
+        const description = item[1];
+
+        const categoryHeading =
+            category !== previousCategory
+                ? `<strong>${category}</strong><br>`
+                : "";
+
+        previousCategory = category;
+
+        html += `
+            <tr>
+                <td style="padding:8px;border:1px solid #ccc;text-align:center;">
+                    ${index + 1}
+                </td>
+
+                <td style="padding:8px;border:1px solid #ccc;">
+                    ${categoryHeading}${description}
+                </td>
+
+                <td style="padding:8px;border:1px solid #ccc;">
+                    <select
+                        id="petersimeSetterStatus_${index}"
+                        style="width:100%;padding:8px;">
+                        <option value="">Select</option>
+                        <option value="OK">OK</option>
+                        <option value="Not OK">Not OK</option>
+                        <option value="N/A">N/A</option>
+                    </select>
+                </td>
+
+                <td style="padding:8px;border:1px solid #ccc;">
+                    <textarea
+                        id="petersimeSetterRemarks_${index}"
+                        rows="2"
+                        style="width:100%;box-sizing:border-box;"
+                        placeholder="Action performed / remarks"></textarea>
+                </td>
+            </tr>
+        `;
+    });
+
+    html += `
+        </tbody>
+        </table>
+        </div>
+
+        <p style="font-weight:bold;color:#1f4e79;">
+            Total Inspection Points: ${items.length}
+        </p>
+    `;
+
+    container.innerHTML = html;
+}
+
+// ==========================================
+// SAVE PETERSIME SETTER INSPECTION
+// ==========================================
+
+async function savePetersimeSetterInspection() {
+
+    const message = document.getElementById(
+        "petersimeSetterMessage"
+    );
+
+    const machineNo = document.getElementById(
+        "petersimeSetterMachineNo"
+    ).value.trim();
+
+    const frequency = document.getElementById(
+        "petersimeSetterFrequency"
+    ).value;
+
+    const inspectionDate = document.getElementById(
+        "petersimeSetterDate"
+    ).value;
+
+    const weekNumber = document.getElementById(
+        "petersimeSetterWeek"
+    ).value;
+
+    const checkedBy = document.getElementById(
+        "petersimeSetterCheckedBy"
+    ).value.trim();
+
+    const checkedSignature = document.getElementById(
+        "petersimeSetterCheckedSignature"
+    ).value.trim();
+
+    const approvedBy = document.getElementById(
+        "petersimeSetterApprovedBy"
+    ).value.trim();
+
+    const approvedSignature = document.getElementById(
+        "petersimeSetterApprovedSignature"
+    ).value.trim();
+
+    const daySelect = document.getElementById(
+        "petersimeSetterDay"
+    );
+
+    if (!machineNo || !frequency || !inspectionDate ||
+        !weekNumber || !checkedBy) {
+
+        message.style.color = "red";
+        message.textContent =
+            "Please complete Machine Number, Frequency, Date, Week Number and Checked By.";
+
+        return;
+    }
+
+    if (frequency === "Daily" && daySelect.value === "") {
+        message.style.color = "red";
+        message.textContent = "Please select inspection day.";
+        return;
+    }
+
+    const items = petersimeSetterItems[frequency];
+
+    if (!items || items.length === 0) {
+        message.textContent = "Checklist items not found.";
+        return;
+    }
+
+    const dayNames = [
+        "Monday", "Tuesday", "Wednesday",
+        "Thursday", "Friday", "Saturday"
+    ];
+
+    const selectedDay = frequency === "Daily"
+        ? dayNames[Number(daySelect.value)]
+        : null;
+
+    const checklist = [];
+
+    for (let i = 0; i < items.length; i++) {
+
+        const statusElement = document.getElementById(
+            "petersimeSetterStatus_" + i
+        );
+
+        const remarksElement = document.getElementById(
+            "petersimeSetterRemarks_" + i
+        );
+
+        if (!statusElement || !remarksElement) {
+            message.style.color = "red";
+            message.textContent =
+                "Checklist is not loaded correctly. Please reload it.";
+            return;
+        }
+
+        if (!statusElement.value) {
+            message.style.color = "red";
+            message.textContent =
+                "Please select a status for inspection point " + (i + 1);
+            return;
+        }
+
+        checklist.push({
+            number: i + 1,
+            category: items[i][0],
+            description: items[i][1],
+            status: statusElement.value,
+            remarks: remarksElement.value.trim(),
+            day: selectedDay
+        });
+    }
+
+    const inspectionData = {
+        machine_no: machineNo,
+        frequency: frequency,
+        inspection_date: inspectionDate,
+        week_number: Number(weekNumber),
+        checked_by: checkedBy,
+        checked_signature: checkedSignature,
+        approved_by: approvedBy,
+        approved_signature: approvedSignature,
+        checklist: checklist
+    };
+
+    message.style.color = "#1f4e79";
+    message.textContent = "Saving Petersime Setter inspection...";
+
+    const { data, error } = await supabaseClient
+        .from("petersime_setter_inspections")
+        .insert([inspectionData])
+        .select();
+
+    if (error) {
+        console.error("Petersime Setter save error:", error);
+
+        message.style.color = "red";
+        message.textContent =
+            "Save failed: " + error.message;
+
+        return;
+    }
+
+    message.style.color = "green";
+    message.textContent =
+        "Petersime Setter inspection saved successfully!";
+
+    loadPetersimeSetterInspectionHistory();
+}
+
+// ==========================================
+// TECHNICIAN PREVENTIVE MAINTENANCE SCHEDULE
+// ==========================================
+
+// LOAD ACTIVE TECHNICIANS
+async function loadTechnicianPMUsers() {
+
+    const select = document.getElementById(
+        "techPMAssignedTechnician"
+    );
+
+    select.innerHTML = '<option value="">Loading technicians...</option>';
+
+    const { data, error } = await supabaseClient
+        .from("profiles")
+        .select("id, full_name")
+        .eq("role", "technician")
+        .eq("active", true)
+        .order("full_name");
+
+    if (error) {
+        select.innerHTML =
+            '<option value="">Error loading technicians</option>';
+
+        console.error("Technician loading error:", error);
+        return;
+    }
+
+    select.innerHTML =
+        '<option value="">Select Technician</option>';
+
+    (data || []).forEach(technician => {
+
+        const option = document.createElement("option");
+
+        option.value = technician.id;
+        option.textContent = technician.full_name;
+
+        select.appendChild(option);
+    });
+}
+
+
+// SAVE TECHNICIAN PM SCHEDULE
+async function saveTechnicianPMSchedule() {
+
+    const equipment =
+        document.getElementById("techPMEquipment").value.trim();
+
+    const machineNo =
+        document.getElementById("techPMMachineNo").value.trim();
+
+    const activity =
+        document.getElementById("techPMActivity").value.trim();
+
+    const frequency =
+        document.getElementById("techPMFrequency").value;
+
+    const plannedDate =
+        document.getElementById("techPMPlannedDate").value;
+
+    const technicianSelect =
+        document.getElementById("techPMAssignedTechnician");
+
+    const technicianId = technicianSelect.value;
+
+    const technicianName =
+        technicianSelect.options[technicianSelect.selectedIndex]?.text || "";
+
+    const startDate =
+        document.getElementById("techPMStartDate").value;
+
+    const completionDate =
+        document.getElementById("techPMCompletionDate").value;
+
+    const supervisor =
+        document.getElementById("techPMSupervisor").value.trim();
+
+    const message =
+        document.getElementById("techPMScheduleMessage");
+
+    if (
+        !equipment ||
+        !activity ||
+        !frequency ||
+        !plannedDate ||
+        !technicianId ||
+        !supervisor
+    ) {
+        message.style.color = "red";
+        message.textContent =
+            "Please complete all required fields.";
+        return;
+    }
+
+    if (startDate && completionDate && completionDate < startDate) {
+        message.style.color = "red";
+        message.textContent =
+            "Completion date cannot be earlier than start date.";
+        return;
+    }
+
+    const scheduleData = {
+
+        schedule_number: "TPM-" + Date.now(),
+
+        equipment_name: equipment,
+
+        machine_no: machineNo,
+
+        maintenance_activity: activity,
+
+        frequency: frequency,
+
+        planned_date: plannedDate,
+
+        assigned_technician_id: technicianId,
+
+        assigned_technician_name: technicianName,
+
+        planned_start_date: startDate || null,
+
+        planned_completion_date: completionDate || null,
+
+        status: "Planned",
+
+        supervisor_name: supervisor
+    };
+
+    const { data, error } = await supabaseClient
+        .from("technician_pm_schedules")
+        .insert([scheduleData])
+        .select();
+
+    if (error) {
+
+        console.error("Schedule saving error:", error);
+
+        message.style.color = "red";
+        message.textContent =
+            "Could not save schedule: " + error.message;
+
+        return;
+    }
+
+    message.style.color = "green";
+    message.textContent =
+        "Maintenance schedule saved successfully!";
+
+    document.getElementById("techPMEquipment").value = "";
+    document.getElementById("techPMMachineNo").value = "";
+    document.getElementById("techPMActivity").value = "";
+    document.getElementById("techPMFrequency").value = "";
+    document.getElementById("techPMPlannedDate").value = "";
+    document.getElementById("techPMAssignedTechnician").value = "";
+    document.getElementById("techPMStartDate").value = "";
+    document.getElementById("techPMCompletionDate").value = "";
+    document.getElementById("techPMSupervisor").value = "";
+
+    await loadTechnicianPMSchedules();
+}
+
+
+// LOAD SCHEDULE HISTORY
+async function loadTechnicianPMSchedules() {
+
+    const container =
+        document.getElementById("techPMScheduleHistory");
+
+    container.innerHTML = "Loading maintenance schedules...";
+
+    const { data, error } = await supabaseClient
+        .from("technician_pm_schedules")
+        .select("*")
+        .order("planned_date", { ascending: false });
+
+    if (error) {
+
+        container.innerHTML =
+            '<p style="color:red;">Could not load schedules: ' +
+            error.message + '</p>';
+
+        console.error("Schedule history error:", error);
+        return;
+    }
+
+    if (!data || data.length === 0) {
+        container.innerHTML =
+            "<p>No preventive maintenance schedules found.</p>";
+        return;
+    }
+
+    let html = `
+        <h3 style="color:#1f4e79;">
+            TOTAL SCHEDULES: ${data.length}
+        </h3>
+
+        <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;min-width:850px;">
+
+            <thead>
+                <tr style="background:#1f4e79;color:white;">
+                    <th style="padding:8px;border:1px solid #ccc;">No.</th>
+                    <th style="padding:8px;border:1px solid #ccc;">Equipment</th>
+                    <th style="padding:8px;border:1px solid #ccc;">Machine No.</th>
+                    <th style="padding:8px;border:1px solid #ccc;">Activity</th>
+                    <th style="padding:8px;border:1px solid #ccc;">Frequency</th>
+                    <th style="padding:8px;border:1px solid #ccc;">Planned Date</th>
+                    <th style="padding:8px;border:1px solid #ccc;">Technician</th>
+                    <th style="padding:8px;border:1px solid #ccc;">Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+    `;
+
+    data.forEach((record, index) => {
+
+        html += `
+            <tr>
+                <td style="padding:8px;border:1px solid #ccc;">
+                    ${index + 1}
+                </td>
+
+                <td style="padding:8px;border:1px solid #ccc;">
+                    ${petersimeSetterEscape(record.equipment_name)}
+                </td>
+
+                <td style="padding:8px;border:1px solid #ccc;">
+                    ${petersimeSetterEscape(record.machine_no)}
+                </td>
+
+                <td style="padding:8px;border:1px solid #ccc;">
+                    ${petersimeSetterEscape(record.maintenance_activity)}
+                </td>
+
+                <td style="padding:8px;border:1px solid #ccc;">
+                    ${petersimeSetterEscape(record.frequency)}
+                </td>
+
+                <td style="padding:8px;border:1px solid #ccc;">
+                    ${petersimeSetterEscape(record.planned_date)}
+                </td>
+
+                <td style="padding:8px;border:1px solid #ccc;">
+                    ${petersimeSetterEscape(record.assigned_technician_name)}
+                </td>
+
+                <td style="padding:8px;border:1px solid #ccc;">
+                    ${petersimeSetterEscape(record.status)}
+                </td>
+            </tr>
+        `;
+    });
+
+    html += `
+            </tbody>
+        </table>
+        </div>
+    `;
+
+    container.innerHTML = html;
+}
+
+// ==========================================
+// PETERSIME SETTER INSPECTION HISTORY
+// ==========================================
+
+function petersimeSetterEscape(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function (char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[char];
+    });
+}
+
+async function loadPetersimeSetterInspectionHistory() {
+
+    const container = document.getElementById(
+        "petersimeSetterInspectionHistory"
+    );
+
+    container.innerHTML = "Loading Petersime Setter history...";
+
+    const { data, error } = await supabaseClient
+        .from("petersime_setter_inspections")
+        .select("*")
+        .order("inspection_date", { ascending: false })
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        console.error("Petersime Setter history error:", error);
+
+        container.innerHTML =
+            "<p style='color:red;'>Could not load history: " +
+            petersimeSetterEscape(error.message) +
+            "</p>";
+
+        return;
+    }
+
+    if (!data || data.length === 0) {
+        container.innerHTML =
+            "<p>No Petersime Setter inspection records found.</p>";
+        return;
+    }
+
+    let html = `
+        <h3 style="color:#1f4e79;">
+            TOTAL INSPECTIONS: ${data.length}
+        </h3>
+    `;
+
+    data.forEach((record, index) => {
+
+        const checklist = Array.isArray(record.checklist)
+            ? record.checklist
+            : [];
+
+        html += `
+            <div style="
+                border:1px solid #c5d9ed;
+                border-radius:8px;
+                padding:12px;
+                margin:12px 0;
+                background:#f8fbff;
+            ">
+
+                <h4 style="color:#1f4e79;">
+                    ${index + 1}. PETERSIME SETTER
+                </h4>
+
+                <p><b>Machine Number:</b>
+                    ${petersimeSetterEscape(record.machine_no)}
+                </p>
+
+                <p><b>Frequency:</b>
+                    ${petersimeSetterEscape(record.frequency)}
+                </p>
+
+                <p><b>Inspection Date:</b>
+                    ${petersimeSetterEscape(record.inspection_date)}
+                </p>
+
+                <p><b>Week Number:</b>
+                    ${petersimeSetterEscape(record.week_number)}
+                </p>
+
+                <p><b>Checked By:</b>
+                    ${petersimeSetterEscape(record.checked_by)}
+                </p>
+
+                <p><b>Approved By:</b>
+                    ${petersimeSetterEscape(record.approved_by)}
+                </p>
+
+                <details style="margin-top:12px;">
+                    <summary style="
+                        cursor:pointer;
+                        background:#1f4e79;
+                        color:white;
+                        padding:10px;
+                        border-radius:5px;
+                        font-weight:bold;
+                    ">
+                        VIEW INSPECTION DETAILS (${checklist.length} POINTS)
+                    </summary>
+
+                    <div style="overflow-x:auto;margin-top:10px;">
+                        <table style="
+                            width:100%;
+                            border-collapse:collapse;
+                            min-width:600px;
+                        ">
+                            <thead>
+                                <tr style="background:#1f4e79;color:white;">
+                                    <th style="padding:8px;border:1px solid #ccc;">No.</th>
+                                    <th style="padding:8px;border:1px solid #ccc;">Inspection Description</th>
+                                    <th style="padding:8px;border:1px solid #ccc;">Status</th>
+                                    <th style="padding:8px;border:1px solid #ccc;">Action / Remarks</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+        `;
+
+        checklist.forEach((item, itemIndex) => {
+
+            html += `
+                <tr>
+                    <td style="padding:8px;border:1px solid #ccc;">
+                        ${itemIndex + 1}
+                    </td>
+
+                    <td style="padding:8px;border:1px solid #ccc;">
+                        <b>${petersimeSetterEscape(item.category)}</b><br>
+                        ${petersimeSetterEscape(item.description)}
+                        ${item.day
+                            ? "<br><b>Day:</b> " + petersimeSetterEscape(item.day)
+                            : ""}
+                    </td>
+
+                    <td style="
+                        padding:8px;
+                        border:1px solid #ccc;
+                        text-align:center;
+                    ">
+                        ${petersimeSetterEscape(item.status)}
+                    </td>
+
+                    <td style="padding:8px;border:1px solid #ccc;">
+                        ${petersimeSetterEscape(item.remarks)}
+                    </td>
+                </tr>
+            `;
+        });
+
+        html += `
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p><b>Checker Signature:</b>
+                        ${petersimeSetterEscape(record.checked_signature)}
+                    </p>
+
+                    <p><b>Approver Signature:</b>
+                        ${petersimeSetterEscape(record.approved_signature)}
+                    </p>
+                </details>
+            </div>
+        `;
+    });
+
+    container.innerHTML = html;
+}
+// ==========================================
+// PETERSIME SETTER VIEW AND PRINT FUNCTIONS
+// ==========================================
+
+async function openPetersimeSetterReport(id, shouldPrint) {
+
+    // Open report window immediately
+    const reportWindow = window.open("", "_blank");
+
+    if (!reportWindow) {
+        alert("Please allow pop-ups for this app, then try again.");
+        return;
+    }
+
+    reportWindow.document.write(
+        "<h3 style='font-family:Arial;'>Loading inspection report...</h3>"
+    );
+
+    const { data: record, error } = await supabaseClient
+        .from("petersime_setter_inspections")
+        .select("*")
+        .eq("id", id)
+        .single();
+
+    if (error || !record) {
+        reportWindow.close();
+        alert("Could not load inspection: " +
+            (error ? error.message : "Record not found"));
+        return;
+    }
+
+    const checklist = Array.isArray(record.checklist)
+        ? record.checklist
+        : [];
+
+    let rows = "";
+
+    checklist.forEach((item, index) => {
+        rows += `
+            <tr>
+                <td>${index + 1}</td>
+                <td>
+                    <b>${petersimeSetterEscape(item.category)}</b><br>
+                    ${petersimeSetterEscape(item.description)}
+                    ${item.day
+                        ? "<br><b>Day:</b> " +
+                          petersimeSetterEscape(item.day)
+                        : ""}
+                </td>
+                <td style="text-align:center;">
+                    ${petersimeSetterEscape(item.status)}
+                </td>
+                <td>${petersimeSetterEscape(item.remarks)}</td>
+            </tr>
+        `;
+    });
+
+    const reportHTML = `
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>Petersime Setter Inspection Report</title>
+            <style>
+                body {
+                    font-family: Arial, sans-serif;
+                    margin: 25px;
+                    color: #222;
+                }
+
+                h2, h3 {
+                    text-align: center;
+                    margin: 6px;
+                }
+
+                .line {
+                    border-top: 3px solid #1f4e79;
+                    margin: 12px 0 20px;
+                }
+
+                .details {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: 10px;
+                    margin-bottom: 20px;
+                }
+
+                table {
+                    width: 100%;
+                    border-collapse: collapse;
+                    font-size: 12px;
+                }
+
+                th, td {
+                    border: 1px solid #777;
+                    padding: 7px;
+                    vertical-align: top;
+                }
+
+                th {
+                    background: #d9eaf7;
+                }
+
+                .signatures {
+                    display: flex;
+                    justify-content: space-between;
+                    margin-top: 35px;
+                    gap: 30px;
+                }
+
+                .signature {
+                    width: 45%;
+                    border-top: 1px solid #333;
+                    padding-top: 8px;
+                }
+
+                .print-button {
+                    padding: 10px 25px;
+                    background: #1f4e79;
+                    color: white;
+                    border: 0;
+                    cursor: pointer;
+                    margin-bottom: 20px;
+                }
+
+                @media print {
+                    body { margin: 10mm; }
+                    .print-button { display: none; }
+                    tr { page-break-inside: avoid; }
+                }
+            </style>
+        </head>
+
+        <body>
+
+            <button class="print-button" onclick="window.print()">
+                PRINT REPORT
+            </button>
+
+            <h2>AGP POULTRY PLC</h2>
+            <h3>PETERSIME SETTER</h3>
+            <h3>PREVENTIVE MAINTENANCE INSPECTION REPORT</h3>
+
+            <div class="line"></div>
+
+            <div class="details">
+                <div><b>Machine Number:</b>
+                    ${petersimeSetterEscape(record.machine_no)}</div>
+
+                <div><b>Frequency:</b>
+                    ${petersimeSetterEscape(record.frequency)}</div>
+
+                <div><b>Inspection Date:</b>
+                    ${petersimeSetterEscape(record.inspection_date)}</div>
+
+                <div><b>Week Number:</b>
+                    ${petersimeSetterEscape(record.week_number)}</div>
+
+                <div><b>Checked By:</b>
+                    ${petersimeSetterEscape(record.checked_by)}</div>
+
+                <div><b>Approved By:</b>
+                    ${petersimeSetterEscape(record.approved_by)}</div>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width:5%;">No.</th>
+                        <th style="width:45%;">Inspection Description</th>
+                        <th style="width:15%;">Status</th>
+                        <th style="width:35%;">Action Performed / Remarks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${rows}
+                </tbody>
+            </table>
+
+            <div class="signatures">
+                <div class="signature">
+                    <b>Checked By:</b>
+                    ${petersimeSetterEscape(record.checked_by)}
+                    <br><br>
+                    <b>Signature:</b>
+                    ${petersimeSetterEscape(record.checked_signature)}
+                </div>
+
+                <div class="signature">
+                    <b>Approved By:</b>
+                    ${petersimeSetterEscape(record.approved_by)}
+                    <br><br>
+                    <b>Signature:</b>
+                    ${petersimeSetterEscape(record.approved_signature)}
+                </div>
+            </div>
+
+        </body>
+        </html>
+    `;
+
+    reportWindow.document.open();
+    reportWindow.document.write(reportHTML);
+    reportWindow.document.close();
+
+    if (shouldPrint) {
+        reportWindow.onload = function () {
+            reportWindow.focus();
+            reportWindow.print();
+        };
+    }
+}
+
+
+// VIEW ONE PETERSIME SETTER INSPECTION
+function viewPetersimeSetterInspection(id) {
+    openPetersimeSetterReport(id, false);
+}
+
+
+// PRINT ONE PETERSIME SETTER INSPECTION
+function printPetersimeSetterInspection(id) {
+    openPetersimeSetterReport(id, true);
+}
 const chickMasterItems = {
 
     "Daily": `
@@ -6889,6 +8397,35 @@ async function editChickHatcherInspection(id) {
     document.getElementById("chickHatcherSection")
         .scrollIntoView({ behavior: "smooth" });
 }
+
+// ==========================================
+// AGP APPLICATION LOGIN SECURITY
+// ==========================================
+
+document.addEventListener("DOMContentLoaded", async function () {
+
+    // Hide application immediately
+    document.getElementById("appSection").style.display = "none";
+
+    document.getElementById("loginSection").style.display = "block";
+
+    // Check existing Supabase login session
+    const { data, error } =
+        await supabaseClient.auth.getSession();
+
+    if (error || !data.session) {
+
+        await supabaseClient.auth.signOut();
+
+        document.getElementById("appSection").style.display = "none";
+        document.getElementById("loginSection").style.display = "block";
+
+        return;
+    }
+
+    // Verify active account before opening application
+    await showApp();
+});
 
 </script>
 </div>
