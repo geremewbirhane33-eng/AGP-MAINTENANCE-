@@ -88,6 +88,9 @@
 ">
     Technician PM Schedule
 </button>
+<button onclick="goToSection('dailyReportSection')">
+    DAILY MAINTENANCE REPORT
+</button>
     <button onclick="logoutUser()">
         Logout
     </button>
@@ -106,7 +109,248 @@
 
     <hr>
 
-  
+
+<!-- AGP DAILY MAINTENANCE SUPERVISOR REPORT -->
+
+<div id="dailyReportSection" style="display:none;">
+
+<style>
+#dailyReportSection {
+    font-family: Arial, sans-serif;
+    color: #172033;
+}
+#dailyReportSection input,
+#dailyReportSection select,
+#dailyReportSection textarea {
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 8px;
+    margin: 4px 0;
+}
+#dailyReportSection table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 650px;
+}
+#dailyReportSection th {
+    background: #1f4e79;
+    color: white;
+    padding: 9px;
+}
+#dailyReportSection td {
+    border: 1px solid #bbb;
+    padding: 7px;
+}
+.dailyTableWrap {
+    overflow-x: auto;
+    margin-bottom: 18px;
+}
+.dailySectionTitle {
+    background: #1f4e79;
+    color: white;
+    padding: 10px;
+    margin-top: 25px;
+}
+.dailyAction {
+    background: #198754;
+    color: white;
+    border: none;
+    padding: 11px 16px;
+    border-radius: 5px;
+    margin: 5px;
+}
+@media print {
+    body * { visibility: hidden; }
+    #dailyReportSection,
+    #dailyReportSection * { visibility: visible; }
+    #dailyReportSection {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+    }
+    .dailyAction, .noPrint { display: none !important; }
+    input, select, textarea {
+        border: none !important;
+        background: transparent !important;
+    }
+    .dailyTableWrap { overflow: visible; }
+    #dailyReportSection table {
+        min-width: 0;
+        font-size: 9px;
+    }
+    #dailyReportSection th,
+    #dailyReportSection td {
+        padding: 4px;
+    }
+}
+</style>
+
+<h2 style="text-align:center;">AGP POULTRY PLC</h2>
+
+<h3 style="text-align:center;">
+DAILY MAINTENANCE SUPERVISOR REPORT
+</h3>
+
+<hr>
+
+<p><b>To:</b> Dereje Zenebe - Maintenance Manager</p>
+<p><b>Prepared By:</b> Geremew Birhane</p>
+<p><b>Position:</b> Hatchery Maintenance Supervisor</p>
+
+<div style="display:flex;gap:15px;flex-wrap:wrap;">
+
+    <div>
+        <label><b>Report Date:</b></label><br>
+
+        <input
+            type="date"
+            id="dailyReportDate"
+            onchange="updateDailyWeekNumber()"
+        >
+    </div>
+
+    <div>
+        <label><b>Week No.:</b></label><br>
+
+        <input
+            type="number"
+            id="dailyReportWeek"
+            readonly
+            style="width:100px;background:#eee;"
+        >
+    </div>
+
+</div>
+
+<hr>
+
+<h3 class="dailySectionTitle">
+1. BACKUP POWER AND WATER SYSTEMS
+</h3>
+
+<p>Enter the daily condition of all five systems.</p>
+
+<div class="dailyTableWrap" id="dailyBackupReport"></div>
+
+<h3 class="dailySectionTitle">
+2. MAINTENANCE TOOLS AND MATERIALS
+</h3>
+
+<p>Check the availability of every listed tool.</p>
+
+<div class="dailyTableWrap" id="dailyToolsReport"></div>
+
+<h3 class="dailySectionTitle">
+3. SHIFT MAINTENANCE MANAGEMENT
+</h3>
+
+<div class="dailyTableWrap" id="dailyShiftReport"></div>
+
+<h3 class="dailySectionTitle">
+4. HATCHERY INCUBATOR INSPECTION
+</h3>
+
+<p>Enter machine number and current condition.</p>
+
+<div class="dailyTableWrap" id="dailyIncubatorManual"></div>
+
+<h4>Automatic inspection records from Supabase</h4>
+
+<div id="dailyIncubatorReport"></div>
+
+<h3 class="dailySectionTitle">
+5. MAINTENANCE TEAM TASK ASSIGNMENT
+</h3>
+
+<div class="dailyTableWrap" id="dailyTaskManual"></div>
+
+<button type="button" class="dailyAction noPrint"
+onclick="addDailyTechnicianRow()">
++ ADD TECHNICIAN
+</button>
+
+<h4>Automatic maintenance task records</h4>
+
+
+<h3 class="dailySectionTitle">
+6. SAFETY AND BIOSECURITY
+</h3>
+
+<p>
+Record technicians who did not wear safety equipment
+or did not respect biosecurity requirements.
+</p>
+
+<div class="dailyTableWrap" id="dailySafetyReport"></div>
+
+<button type="button" class="dailyAction noPrint"
+onclick="addDailySafetyRow()">
++ ADD SAFETY RECORD
+</button>
+
+<h3 class="dailySectionTitle">
+7. DAILY SUMMARY AND RECOMMENDATIONS
+</h3>
+
+<label>Major accomplishments:</label><br>
+<textarea id="dailyAchievements"
+rows="4" style="width:100%;"
+placeholder="Enter completed maintenance activities..."></textarea>
+
+<br>
+
+<label>Problems and pending activities:</label><br>
+<textarea id="dailyProblems"
+rows="4" style="width:100%;"
+placeholder="Enter problems and pending work..."></textarea>
+
+<br>
+
+<label>Recommendations to Maintenance Manager:</label><br>
+<textarea id="dailyRecommendations"
+rows="4" style="width:100%;"
+placeholder="Enter recommendations..."></textarea>
+
+<hr>
+
+<p><b>Prepared by:</b> Geremew Birhane</p>
+<p><b>Reviewed by:</b> Dereje Zenebe</p>
+
+<div class="noPrint">
+
+<button type="button" class="dailyAction"
+onclick="generateDailyMaintenanceReport()">
+GENERATE DAILY REPORT
+</button>
+<button type="button" class="dailyAction"
+onclick="generateDailyMaintenanceReport()">
+CHECK REPORT
+</button>
+
+<button type="button" class="dailyAction"
+onclick="saveDailyMaintenanceReport()">
+SAVE REPORT
+</button>
+
+<button type="button" class="dailyAction"
+onclick="loadSavedDailyMaintenanceReport()">
+LOAD SAVED REPORT
+</button>
+
+<button type="button" class="dailyAction"
+onclick="window.print()">
+PRINT / SAVE PDF
+</button>
+
+</div>
+
+<p id="dailyReportMessage"></p>
+
+</div>
+
+<!-- END DAILY MAINTENANCE REPORT -->
 <div id="taskSection">
 
     <!-- SUPERVISOR TASK MANAGEMENT -->
@@ -1667,6 +1911,7 @@ async function saveNewPassword() {
 let currentUserRole = null;
 let currentUserProfile = null;
 
+
 async function showApp() {
 
     const { data: userData, error: userError } =
@@ -1696,6 +1941,12 @@ async function showApp() {
         return;
     }
 
+    if (!profile.role) {
+        alert("Your account has no assigned role. Contact the administrator.");
+        await supabaseClient.auth.signOut();
+        return;
+    }
+
     currentUserRole = profile.role.toLowerCase();
     currentUserProfile = profile;
 
@@ -1707,60 +1958,32 @@ async function showApp() {
 
     await applyRolePermissions();
 
-  await loadTasks();
-await loadTechnicianTasks();
-await loadMyMaterialRequests();
-await loadManagerMaterialRequests();
-await loadGeneratorInspectionHistory();
+    await loadTasks();
+    await loadTechnicianTasks();
+    await loadMyMaterialRequests();
+    await loadManagerMaterialRequests();
+    await loadGeneratorInspectionHistory();
 }
 
 
 function applyRolePermissions() {
-const sections = {
-    taskSection: ["supervisor", "admin"],
-    technicianProgressSection: ["supervisor", "technician", "admin"],
-    materialRequestSection: ["technician", "supervisor", "admin"],
 
-    managerSection: ["supervisor", "manager", "admin"],
-
-    managerMaterialRequestsSection: ["manager", "admin"],
-
-    materialSection: ["supervisor", "store", "admin"],
-    pmSection: ["supervisor", "technician", "admin"],
-    reportSection: ["supervisor", "manager", "admin"],
-    chickMasterSection: [
-    "supervisor",
-    "technician",
-    "manager",
-    "admin"
-],
-
-
-chickHatcherSection: [
-    "supervisor",
-    "technician",
-    "manager",
-    "admin"
-],
-
-petersimeHatcherSection: [
-    "supervisor",
-    "technician",
-    "manager",
-    "admin"
-],
-petersimeSetterSection: [
-    "supervisor",
-    "technician",
-    "manager",
-    "admin"
-],
-technicianPMScheduleSection: [
-    "supervisor",
-    "manager",
-    "admin"
-],
-};
+    const sections = {
+        taskSection: ["supervisor", "admin"],
+        technicianProgressSection: ["supervisor", "technician", "admin"],
+        materialRequestSection: ["technician", "supervisor", "admin"],
+        managerSection: ["supervisor", "manager", "admin"],
+        managerMaterialRequestsSection: ["manager", "admin"],
+        materialSection: ["supervisor", "store", "admin"],
+        pmSection: ["supervisor", "technician", "admin"],
+        reportSection: ["supervisor", "manager", "admin"],
+        chickMasterSection: ["supervisor", "technician", "manager", "admin"],
+        chickHatcherSection: ["supervisor", "technician", "manager", "admin"],
+        petersimeHatcherSection: ["supervisor", "technician", "manager", "admin"],
+        petersimeSetterSection: ["supervisor", "technician", "manager", "admin"],
+        technicianPMScheduleSection: ["supervisor", "manager", "admin"],
+        dailyReportSection: ["supervisor", "manager", "admin"],
+    };
 
     // Show or hide dashboard sections
     Object.entries(sections).forEach(([id, roles]) => {
@@ -1772,19 +1995,35 @@ technicianPMScheduleSection: [
         }
     });
 
-    // Show or hide navigation buttons
+    // Navigation button permissions
     document.querySelectorAll("nav button").forEach(button => {
+
         const action = button.getAttribute("onclick") || "";
+
         const match = action.match(/goToSection\('([^']+)'\)/);
+
+        let allowed = true;
 
         if (match) {
             const sectionId = match[1];
             const allowedRoles = sections[sectionId] || [];
+            allowed = allowedRoles.includes(currentUserRole);
+        }
 
-            button.style.display =
-                allowedRoles.includes(currentUserRole)
-                    ? "inline-block"
-                    : "none";
+        if (action.includes("openGeneralPM()") ||
+            action.includes("openGeneratorPM()")) {
+            allowed = sections.pmSection.includes(currentUserRole);
+        }
+
+        if (action.includes("loadTechnicianPMUsers()")) {
+            allowed = sections.technicianPMScheduleSection.includes(currentUserRole);
+        }
+
+        if (match || action.includes("openGeneralPM()") ||
+            action.includes("openGeneratorPM()") ||
+            action.includes("loadTechnicianPMUsers()")) {
+
+            button.style.display = allowed ? "inline-block" : "none";
         }
     });
 
@@ -1830,7 +2069,7 @@ technicianPMScheduleSection: [
 }
 
 
-
+ 
 async function initializeApp() {
     const params = new URLSearchParams(window.location.search);
     const hashParams = new URLSearchParams(
@@ -1861,15 +2100,11 @@ async function initializeApp() {
     }
 
     if (data.session) {
-        showApp();
-
-        // Load saved tasks from Supabase
-        await loadTasks();
+        await showApp();
     }
 }
 
 initializeApp();
-
 console.log("Supabase connection code is running");
 
 let tasks = [];
@@ -1887,7 +2122,6 @@ async function loadTasks() {
 
     tasks = data || [];
 
-    // Display saved tasks
     const taskList = document.getElementById("taskList");
 
     if (taskList) {
@@ -1905,7 +2139,6 @@ async function loadTasks() {
         }
     }
 
-    // Fill Manager task dropdown
     const managerTask = document.getElementById("managerTask");
 
     if (managerTask) {
@@ -1923,7 +2156,7 @@ async function loadTasks() {
             });
     }
 }
- 
+
 async function saveTask() {
     const technician = document
         .getElementById("technicianName").value.trim();
@@ -3249,14 +3482,14 @@ async function deleteWeeklyReport(id) {
 
 
 
+
 async function goToSection(sectionId) {
 
-    // SECURITY CHECK: VERIFY LOGIN
+    // 1. VERIFY LOGIN
     const { data: userData, error: userError } =
         await supabaseClient.auth.getUser();
 
     if (userError || !userData.user) {
-
         document.getElementById("loginSection").style.display = "block";
         document.getElementById("appSection").style.display = "none";
 
@@ -3264,7 +3497,7 @@ async function goToSection(sectionId) {
         return;
     }
 
-    // VERIFY ACTIVE PROFILE
+    // 2. VERIFY ACTIVE PROFILE
     const { data: profile, error: profileError } =
         await supabaseClient
             .from("profiles")
@@ -3273,7 +3506,6 @@ async function goToSection(sectionId) {
             .single();
 
     if (profileError || !profile || profile.active !== true) {
-
         await supabaseClient.auth.signOut();
 
         document.getElementById("loginSection").style.display = "block";
@@ -3283,10 +3515,42 @@ async function goToSection(sectionId) {
         return;
     }
 
+    if (!profile.role) {
+        alert("Your account has no assigned role.");
+        return;
+    }
+
     currentUserProfile = profile;
     currentUserRole = profile.role.toLowerCase();
 
-    // FIND SELECTED SECTION
+    // 3. SECTION PERMISSIONS
+    const sectionPermissions = {
+        taskSection: ["supervisor", "admin"],
+        technicianProgressSection: ["supervisor", "technician", "admin"],
+        materialRequestSection: ["technician", "supervisor", "admin"],
+        managerSection: ["supervisor", "manager", "admin"],
+        managerMaterialRequestsSection: ["manager", "admin"],
+        materialSection: ["supervisor", "store", "admin"],
+        pmSection: ["supervisor", "technician", "admin"],
+        reportSection: ["supervisor", "manager", "admin"],
+        chickMasterSection: ["supervisor", "technician", "manager", "admin"],
+        chickHatcherSection: ["supervisor", "technician", "manager", "admin"],
+        petersimeHatcherSection: ["supervisor", "technician", "manager", "admin"],
+        petersimeSetterSection: ["supervisor", "technician", "manager", "admin"],
+        technicianPMScheduleSection: ["supervisor", "manager", "admin"],
+
+dailyReportSection: ["supervisor", "manager", "admin"],
+    };
+
+    // 4. CHECK AUTHORIZATION
+    const allowedRoles = sectionPermissions[sectionId];
+
+    if (!allowedRoles || !allowedRoles.includes(currentUserRole)) {
+        alert("ACCESS DENIED. Your account cannot open this section.");
+        return;
+    }
+
+    // 5. FIND SELECTED SECTION
     const section = document.getElementById(sectionId);
 
     if (!section) {
@@ -3295,19 +3559,59 @@ async function goToSection(sectionId) {
         return;
     }
 
-    // HIDE OTHER INSPECTION SECTIONS
-    document.getElementById("chickMasterSection").style.display = "none";
-    document.getElementById("chickHatcherSection").style.display = "none";
-    document.getElementById("petersimeHatcherSection").style.display = "none";
+    // 6. HIDE OTHER INSPECTION SECTIONS
+    const inspectionSections = [
+        "chickMasterSection",
+        "chickHatcherSection",
+        "petersimeHatcherSection",
+        "petersimeSetterSection"
+    ];
 
-    // OPEN SELECTED SECTION
+    inspectionSections.forEach(id => {
+        const item = document.getElementById(id);
+
+        if (item) {
+            item.style.display = "none";
+        }
+    });
+
+    // 7. OPEN SELECTED SECTION
     section.style.display = "block";
+    // INITIALIZE DAILY REPORT FORMS
+
+if (sectionId === "dailyReportSection") {
+
+    alert("Daily report initialization started.");
+
+    initializeDailyReportForm();
+
+    await loadDailyTaskReport();
+
+    await loadDailyIncubatorReport();
+
+}
 
     section.scrollIntoView({
         behavior: "smooth"
     });
+// DAILY MAINTENANCE SUPERVISOR REPORT
 
-    // MANAGER DECISIONS
+if (sectionId === "dailyReportSection") {
+
+    if (!dailyReportInitialized) {
+
+        initializeDailyReportForm();
+
+        dailyReportInitialized = true;
+    }
+
+    await loadDailyTaskReport();
+
+    await loadDailyIncubatorReport();
+
+}
+
+    // 8. MANAGER DECISIONS
     if (
         sectionId.toLowerCase().includes("manager") ||
         sectionId.toLowerCase().includes("approval")
@@ -3315,22 +3619,21 @@ async function goToSection(sectionId) {
         await showManagerDecisions();
     }
 
-    // CHICK MASTER SETTER HISTORY
+    // 9. CHICK MASTER SETTER HISTORY
     if (sectionId === "chickMasterSection") {
         await loadChickInspectionHistory();
     }
 
-    // CHICK MASTER HATCHER HISTORY
+    // 10. CHICK MASTER HATCHER HISTORY
     if (sectionId === "chickHatcherSection") {
         await loadChickHatcherInspectionHistory();
     }
 
-    // PETERSIME HATCHER HISTORY
+    // 11. PETERSIME HATCHER HISTORY
     if (sectionId === "petersimeHatcherSection") {
         await loadPetersimeHatcherInspectionHistory();
     }
 }
-
 
 async function logoutUser() {
     const { error } = await supabaseClient.auth.signOut();
@@ -7197,6 +7500,7 @@ async function viewChickInspection(id) {
 }
 
 
+
 function loadChickHatcherChecklist() {
 
     const frequency =
@@ -7417,288 +7721,137 @@ function loadChickHatcherChecklist() {
         }
     };
 
-   
+    const selected = checklists[frequency];
 
-const selected = checklists[frequency];
+    if (!selected) {
+        container.innerHTML = "Invalid inspection frequency.";
+        return;
+    }
 
-const totalItems = selected.groups.reduce(
-    (total, group) => total + group.items.length, 0
-);
+    const totalItems = selected.groups.reduce(
+        (total, group) => total + group.items.length, 0
+    );
 
-let html = `
-<div style="background:#eaf2f8;padding:12px;border-radius:12px;">
-
-    <div style="background:#1f4e79;color:white;
-        padding:16px;border-radius:9px;text-align:center;">
-        <h2>CHICK MASTER HATCHER</h2>
-        <h3>${frequency.toUpperCase()} INSPECTION</h3>
-        <p>Total Inspection Points: ${totalItems}</p>
-    </div>
-`;
-
-selected.periods.forEach((period, periodIndex) => {
-
-    let itemIndex = 0;
-
-    html += `
-    <div style="background:white;border:2px solid #1f4e79;
-        border-radius:10px;margin-top:20px;overflow:hidden;">
+    let html = `
+    <div style="background:#eaf2f8;padding:12px;border-radius:12px;">
 
         <div style="background:#1f4e79;color:white;
-            padding:15px;text-align:center;">
-            <h2 style="margin:0;">${period.toUpperCase()}</h2>
-            <p style="margin:5px 0 0;">Complete all inspection points below</p>
+            padding:16px;border-radius:9px;text-align:center;">
+            <h2>CHICK MASTER HATCHER</h2>
+            <h3>${frequency.toUpperCase()} INSPECTION</h3>
+            <p>Total Inspection Points: ${totalItems}</p>
         </div>
     `;
 
-    selected.groups.forEach(group => {
+    selected.periods.forEach((period, periodIndex) => {
+
+        let itemIndex = 0;
 
         html += `
-        <div style="padding:12px;">
+        <div style="background:white;border:2px solid #1f4e79;
+            border-radius:10px;margin-top:20px;overflow:hidden;">
 
-            <h3 style="background:#dceaf7;color:#1f4e79;
-                padding:12px;border-radius:7px;">
-                ${group.name}
-            </h3>
+            <div style="background:#1f4e79;color:white;
+                padding:15px;text-align:center;">
+                <h2 style="margin:0;">${period.toUpperCase()}</h2>
+                <p style="margin:5px 0 0;">
+                    Complete all inspection points below
+                </p>
+            </div>
         `;
 
-        group.items.forEach(item => {
+        selected.groups.forEach(group => {
 
             html += `
-            <div style="border:1px solid #c5d9ed;
-                border-radius:8px;padding:13px;margin-bottom:12px;">
+            <div style="padding:12px;">
 
-                <strong style="font-size:15px;color:#243b53;">
-                    ${itemIndex + 1}. ${item}
-                </strong>
-
-                <div style="margin-top:12px;">
-
-                    <label><b>Inspection Status:</b></label>
-
-                    <select id="hatcherStatus_${itemIndex}_${periodIndex}"
-                        style="width:100%;padding:12px;margin-top:7px;
-                        border:1px solid #9bb5ce;border-radius:7px;
-                        font-size:15px;background:white;">
-
-                        <option value="">Select Status</option>
-                        <option value="OK">OK</option>
-                        <option value="Not OK">NOT OK</option>
-                        <option value="N/A">N/A</option>
-
-                    </select>
-
-                    <br><br>
-
-                    <label><b>Action Performed / Remarks:</b></label>
-
-                    <textarea
-                        id="hatcherAction_${itemIndex}_${periodIndex}"
-                        rows="2"
-                        placeholder="Enter action performed or remarks..."
-                        style="width:100%;box-sizing:border-box;
-                        padding:11px;border:1px solid #9bb5ce;
-                        border-radius:7px;margin-top:7px;">
-                    </textarea>
-
-                </div>
-            </div>
+                <h3 style="background:#dceaf7;color:#1f4e79;
+                    padding:12px;border-radius:7px;">
+                    ${group.name}
+                </h3>
             `;
 
-            itemIndex++;
+            group.items.forEach(item => {
+
+                html += `
+                <div style="border:1px solid #c5d9ed;
+                    border-radius:8px;padding:13px;margin-bottom:12px;">
+
+                    <strong style="font-size:15px;color:#243b53;">
+                        ${itemIndex + 1}. ${item}
+                    </strong>
+
+                    <div style="margin-top:12px;">
+
+                        <label><b>Inspection Status:</b></label>
+
+                        <select id="hatcherStatus_${itemIndex}_${periodIndex}"
+                            style="width:100%;padding:12px;margin-top:7px;
+                            border:1px solid #9bb5ce;border-radius:7px;
+                            font-size:15px;background:white;">
+
+                            <option value="">Select Status</option>
+                            <option value="OK">OK</option>
+                            <option value="Not OK">NOT OK</option>
+                            <option value="N/A">N/A</option>
+
+                        </select>
+
+                        <br><br>
+
+                        <label><b>Action Performed / Remarks:</b></label>
+
+                        <textarea
+                            id="hatcherAction_${itemIndex}_${periodIndex}"
+                            rows="2"
+                            placeholder="Enter action performed or remarks..."
+                            style="width:100%;box-sizing:border-box;
+                            padding:11px;border:1px solid #9bb5ce;
+                            border-radius:7px;margin-top:7px;"></textarea>
+
+                    </div>
+                </div>
+                `;
+
+                itemIndex++;
+            });
+
+            html += `</div>`;
+
         });
 
+        // ONE SAVE BUTTON AFTER ALL GROUPS FOR THIS PERIOD
+
+        html += `
+            <div style="padding:15px;text-align:center;
+                background:#f0f6fc;">
+
+                <button type="button"
+                    onclick="saveChickHatcherInspection(${periodIndex})"
+                    style="
+                        width:100%;
+                        background:#198754;
+                        color:white;
+                        padding:14px;
+                        border:none;
+                        border-radius:8px;
+                        font-size:16px;
+                        font-weight:bold;
+                        cursor:pointer;
+                    ">
+                    SAVE ${period.toUpperCase()} INSPECTION
+                </button>
+
+            </div>
+        `;
+
         html += `</div>`;
-
-    html += `
-        <div style="padding:15px;text-align:center;
-            background:#f0f6fc;">
-
-            <button type="button"
-                onclick="saveChickHatcherInspection(${periodIndex})"
-                style="
-                    width:100%;
-                    background:#198754;
-                    color:white;
-                    padding:14px;
-                    border:none;
-                    border-radius:8px;
-                    font-size:16px;
-                    font-weight:bold;
-                    cursor:pointer;
-                ">
-                SAVE ${period.toUpperCase()} INSPECTION
-            </button>
-
-        </div>
-    `;
 
     });
 
     html += `</div>`;
 
-});
-
-html += `</div>`;
-
-container.innerHTML = html;
-}
- 
-
-async function saveChickHatcherInspection(periodIndex = null) {
-
-    const message = document.getElementById("hatcherMessage");
-
-    const machineNo =
-        document.getElementById("hatcherMachineNo").value.trim();
-
-    const frequency =
-        document.getElementById("hatcherFrequency").value;
-
-    const inspectionDate =
-        document.getElementById("hatcherDate").value;
-
-    const weekNo =
-        document.getElementById("hatcherWeek").value.trim();
-
-    const checkedBy =
-        document.getElementById("hatcherCheckedBy").value.trim();
-
-    const approvedBy =
-        document.getElementById("hatcherApprovedBy").value.trim();
-
-    const checkedSignature =
-        document.getElementById("hatcherCheckedSignature").value.trim();
-
-    const approvedSignature =
-        document.getElementById("hatcherApprovedSignature").value.trim();
-
-    if (!machineNo || !frequency || !inspectionDate || !checkedBy) {
-        message.innerHTML = "Please complete all required fields.";
-        return;
-    }
-
-    const checklist = [];
-
-    const selects = document.querySelectorAll(
-        "#hatcherChecklist select[id^='hatcherStatus_']"
-    );
-
-    for (const select of selects) {
-
-        const parts = select.id.split("_");
-
-        const itemIndex = Number(parts[1]);
-        const currentPeriodIndex = Number(parts[2]);
-
-        // Save only the selected day when requested
-        if (
-            periodIndex !== null &&
-            currentPeriodIndex !== periodIndex
-        ) {
-            continue;
-        }
-
-        const actionField = document.getElementById(
-            `hatcherAction_${itemIndex}_${currentPeriodIndex}`
-        );
-
-        if (!select.value) {
-            message.innerHTML =
-                "Please complete every inspection point for this day.";
-
-            select.focus();
-            return;
-        }
-
-        checklist.push({
-            item_index: itemIndex,
-            period_index: currentPeriodIndex,
-            status: select.value,
-            action: actionField ? actionField.value.trim() : ""
-        });
-    }
-
-    if (checklist.length === 0) {
-        message.innerHTML = "No inspection points found.";
-        return;
-    }
-
-    const dayNames = [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday"
-    ];
-
-    const saveName =
-        periodIndex !== null
-            ? dayNames[periodIndex]
-            : frequency;
-
-    message.innerHTML = "Saving " + saveName + " inspection...";
-
-    const { data: userData, error: userError } =
-        await supabaseClient.auth.getUser();
-
-    if (userError || !userData.user) {
-        message.innerHTML = "Please log in again.";
-        return;
-    }
-
-    const inspectionData = {
-        machine_no: machineNo,
-        frequency: frequency,
-        inspection_date: inspectionDate,
-        week_no: weekNo || null,
-        checked_by: checkedBy,
-        approved_by: approvedBy || null,
-        checked_signature: checkedSignature || null,
-        approved_signature: approvedSignature || null,
-        checklist: checklist
-    };
-
-    let error;
-
-    if (editingHatcherInspectionId !== null) {
-
-        const result = await supabaseClient
-            .from("chick_master_hatcher_inspections")
-            .update(inspectionData)
-            .eq("id", editingHatcherInspectionId);
-
-        error = result.error;
-
-    } else {
-
-        const result = await supabaseClient
-            .from("chick_master_hatcher_inspections")
-            .insert([{
-                ...inspectionData,
-                created_by: userData.user.id
-            }])
-            .select()
-            .single();
-
-        error = result.error;
-    }
-
-    if (error) {
-        console.error("Hatcher save error:", error);
-        message.innerHTML = "Save failed: " + error.message;
-        return;
-    }
-
-    editingHatcherInspectionId = null;
-
-    message.innerHTML =
-        saveName + " inspection saved successfully!";
-
-    if (typeof loadChickHatcherInspectionHistory === "function") {
-        await loadChickHatcherInspectionHistory();
-    }
+    container.innerHTML = html;
 }
 
 async function loadChickHatcherInspectionHistory() {
@@ -8398,34 +8551,1263 @@ async function editChickHatcherInspection(id) {
         .scrollIntoView({ behavior: "smooth" });
 }
 
+
+async function viewChickHatcherInspection(id) {
+
+    const { data, error } = await supabaseClient
+        .from("chick_master_hatcher_inspections")
+        .select("*")
+        .eq("id", id)
+        .single();
+
+    if (error) {
+        alert("Could not load inspection: " + error.message);
+        return;
+    }
+
+    const escapeHTML = value =>
+        String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[char]);
+
+    const dayNames = [
+        "Monday", "Tuesday", "Wednesday",
+        "Thursday", "Friday", "Saturday"
+    ];
+
+    const groups = {
+        "Daily": [
+            { name: "1. DOORS", items: [
+                "CLEANLINESS", "SEALS and Hinges",
+                "Opening and Closing"
+            ]},
+            { name: "2. Ventilation Damper", items: [
+                "CLEANLINESS", "Auto OPERATION"
+            ]},
+            { name: "3. PROBES", items: [
+                "CLEANLINESS", "CLIPS and Wicks"
+            ]},
+            { name: "4. Parameters", items: [
+                "Temperature reading", "Humidity reading", "Alarm"
+            ]},
+            { name: "5. Fan", items: [
+                "Air circulation", "Abnormal motor sound"
+            ]}
+        ]
+    };
+
+    const checklist = Array.isArray(data.checklist)
+        ? data.checklist
+        : [];
+
+    const periods = [...new Set(
+        checklist.map(item => Number(item.period_index))
+    )].sort((a, b) => a - b);
+
+    const printPeriods = periods.length ? periods : [0];
+
+    let reportHTML = "";
+
+    printPeriods.forEach(periodIndex => {
+
+        const dayName =
+            data.frequency === "Daily"
+                ? (dayNames[periodIndex] || "Inspection")
+                : data.frequency === "Weekly"
+                    ? "Week " + (periodIndex + 1)
+                    : "Inspection";
+
+        let rows = "";
+        let serial = 1;
+
+        const periodItems = checklist.filter(item =>
+            Number(item.period_index) === periodIndex
+        );
+
+        periodItems.forEach(item => {
+
+            const group = groups.Daily || [];
+            let description = "Inspection point " + item.item_index;
+
+            for (const section of group) {
+                const index = group
+                    .slice(0, group.indexOf(section))
+                    .reduce((sum, g) => sum + g.items.length, 0);
+
+                if (
+                    item.item_index >= index &&
+                    item.item_index < index + section.items.length
+                ) {
+                    description =
+                        section.items[item.item_index - index];
+                    break;
+                }
+            }
+
+            rows += `
+                <tr>
+                    <td>${serial++}</td>
+                    <td>${escapeHTML(description)}</td>
+                    <td>${escapeHTML(item.status)}</td>
+                    <td>${escapeHTML(item.action || "")}</td>
+                </tr>
+            `;
+        });
+
+        reportHTML += `
+            <section class="report-page">
+
+                <h1>AGP POULTRY PLC</h1>
+                <h2>CHICK MASTER HATCHER</h2>
+                <h3>${escapeHTML(data.frequency)} INSPECTION REPORT</h3>
+
+                <hr>
+
+                <table class="details">
+                    <tr>
+                        <td><b>Machine No:</b> ${escapeHTML(data.machine_no)}</td>
+                        <td><b>Inspection Date:</b> ${escapeHTML(data.inspection_date)}</td>
+                    </tr>
+                    <tr>
+                        <td><b>Frequency:</b> ${escapeHTML(data.frequency)}</td>
+                        <td><b>Week No:</b> ${escapeHTML(data.week_no || "")}</td>
+                    </tr>
+                    <tr>
+                        <td colspan="2"><b>Inspection Day:</b> ${escapeHTML(dayName)}</td>
+                    </tr>
+                </table>
+
+                <h3>INSPECTION CHECKLIST — ${escapeHTML(dayName)}</h3>
+
+                <table class="checklist">
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Inspection Description</th>
+                            <th>Status</th>
+                            <th>Action Performed / Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${rows}
+                    </tbody>
+                </table>
+
+                <div class="signatures">
+                    <div>
+                        <b>Checked By:</b> ${escapeHTML(data.checked_by)}<br><br>
+                        <b>Signature:</b> ${escapeHTML(data.checked_signature || "")}
+                    </div>
+                    <div>
+                        <b>Approved By:</b> ${escapeHTML(data.approved_by || "")}<br><br>
+                        <b>Signature:</b> ${escapeHTML(data.approved_signature || "")}
+                    </div>
+                </div>
+
+            </section>
+        `;
+    });
+
+    const printWindow = window.open("", "_blank");
+
+    if (!printWindow) {
+        alert("Please allow pop-ups to print this report.");
+        return;
+    }
+
+    printWindow.document.write(`
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>Chick Master Hatcher Inspection</title>
+            <style>
+                body {
+                    font-family: Arial, sans-serif;
+                    color: #222;
+                    margin: 20px;
+                }
+
+                h1, h2, h3 {
+                    text-align: center;
+                    margin: 7px;
+                }
+
+                h1 {
+                    color: #1f4e79;
+                }
+
+                hr {
+                    border: 2px solid #1f4e79;
+                }
+
+                table {
+                    width: 100%;
+                    border-collapse: collapse;
+                    margin-top: 15px;
+                }
+
+                th, td {
+                    border: 1px solid #555;
+                    padding: 9px;
+                    text-align: left;
+                    font-size: 12px;
+                }
+
+                th {
+                    background: #dceaf7;
+                }
+
+                .details td {
+                    border: none;
+                    padding: 7px;
+                }
+
+                .signatures {
+                    display: flex;
+                    justify-content: space-between;
+                    margin-top: 45px;
+                    gap: 30px;
+                }
+
+                .signatures div {
+                    width: 48%;
+                }
+
+                .report-page {
+                    page-break-after: always;
+                }
+
+                .report-page:last-child {
+                    page-break-after: auto;
+                }
+
+                @media print {
+                    body { margin: 10mm; }
+                }
+            </style>
+        </head>
+        <body>
+            ${reportHTML}
+            <script>
+                window.onload = function() {
+                    window.print();
+                };
+            <\/script>
+        </body>
+        </html>
+    `);
+
+    printWindow.document.close();
+}
+function setDailyReportDate() {
+
+    const dateInput =
+        document.getElementById("dailyReportDate");
+
+    if (!dateInput) return;
+
+    const today = new Date();
+
+    const localDate = new Date(
+        today.getTime() - today.getTimezoneOffset() * 60000
+    ).toISOString().split("T")[0];
+
+    dateInput.value = localDate;
+}
+
+
+
 // ==========================================
-// AGP APPLICATION LOGIN SECURITY
+// DAILY INCUBATOR INSPECTION REPORT
 // ==========================================
 
-document.addEventListener("DOMContentLoaded", async function () {
+async function loadDailyIncubatorReport() {
 
-    // Hide application immediately
-    document.getElementById("appSection").style.display = "none";
+    const container = document.getElementById(
+        "dailyIncubatorReport"
+    );
 
-    document.getElementById("loginSection").style.display = "block";
+    if (!container) return;
 
-    // Check existing Supabase login session
-    const { data, error } =
-        await supabaseClient.auth.getSession();
+    container.innerHTML = "Loading incubator inspection records...";
 
-    if (error || !data.session) {
+    const equipmentTables = [
+        {
+            name: "Chick Master Setter",
+            table: "chick_master_inspections"
+        },
+        {
+            name: "Chick Master Hatcher",
+            table: "chick_master_hatcher_inspections"
+        },
+        {
+            name: "Petersime Setter",
+            table: "petersime_setter_inspections"
+        },
+        {
+            name: "Petersime Hatcher",
+            table: "petersime_hatcher_inspections"
+        }
+    ];
 
-        await supabaseClient.auth.signOut();
+    const safe = value => String(value ?? "-")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
 
-        document.getElementById("appSection").style.display = "none";
-        document.getElementById("loginSection").style.display = "block";
+    try {
+
+        const results = await Promise.all(
+            equipmentTables.map(async equipment => {
+
+       const selectedDate =
+    document.getElementById("dailyReportDate").value;
+
+if (!selectedDate) {
+    container.innerHTML = "Please select report date.";
+    return;
+}
+
+const { data, error } = await supabaseClient
+    .from(equipment.table)
+    .select("*")
+    .eq("inspection_date", selectedDate)
+    .order("inspection_date", {
+        ascending: false
+    });      
+
+                return {
+                    equipment: equipment.name,
+                    data: data || [],
+                    error: error
+                };
+
+            })
+        );
+
+        let html = "";
+        let totalRecords = 0;
+
+        results.forEach(result => {
+
+            html += `
+                <h4>${safe(result.equipment)}</h4>
+            `;
+
+            if (result.error) {
+
+                console.error(
+                    result.equipment,
+                    result.error
+                );
+
+                html += `
+                    <p style="color:red;">
+                        Could not load records:
+                        ${safe(result.error.message)}
+                    </p>
+                `;
+
+                return;
+            }
+
+            if (result.data.length === 0) {
+
+                html += `
+                    <p>No inspection records found.</p>
+                `;
+
+                return;
+            }
+
+            totalRecords += result.data.length;
+
+            html += `
+                <div style="overflow-x:auto;">
+
+                <table border="1"
+                    style="width:100%;border-collapse:collapse;">
+
+                    <thead>
+                        <tr style="background:#1f4e79;color:white;">
+                            <th>No.</th>
+                            <th>Machine</th>
+                            <th>Frequency</th>
+                            <th>Inspection Date</th>
+                            <th>Week</th>
+                            <th>Checked By</th>
+                            <th>Approved By</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+            `;
+
+            result.data.forEach((record, index) => {
+
+                html += `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td>${safe(record.machine_no)}</td>
+                        <td>${safe(record.frequency)}</td>
+                        <td>${safe(record.inspection_date)}</td>
+                        <td>${safe(
+                            record.week_number ??
+                            record.week_no ??
+                            "-"
+                        )}</td>
+                        <td>${safe(record.checked_by)}</td>
+                        <td>${safe(record.approved_by || "Pending")}</td>
+                    </tr>
+                `;
+
+            });
+
+            html += `
+                    </tbody>
+                </table>
+                </div>
+            `;
+
+        });
+
+        html = `
+            <h3>
+                TOTAL INCUBATOR INSPECTION RECORDS:
+                ${totalRecords}
+            </h3>
+        ` + html;
+
+        container.innerHTML = html;
+
+    } catch (error) {
+
+        console.error(
+            "Daily incubator report error:",
+            error
+        );
+
+        container.textContent =
+            "Error loading incubator records: " + error.message;
+
+    }
+
+}
+
+// ================================================
+// AGP DAILY MAINTENANCE REPORT - ACTIVE LISTS
+// ================================================
+
+const dailyEquipmentList = [
+    "Perkins Generator",
+    "Cummins 285.5KVA Generator",
+    "Cummins 275KVA Generator",
+    "Ground Water",
+    "Water Treatment"
+];
+
+const dailyToolList = [
+    ["Spanner both side ring 15&14", "pcs", 1],
+    ["Spanner both side ring 16&17", "pcs", 2],
+    ["Spanner both side ring 19&17", "pcs", 1],
+    ["Spanner one side ring and other side open 3/4", "pcs", 2],
+    ["Spanner one side ring and other side open 18", "pcs", 1],
+    ["Spanner one side ring and other side open 1 inch", "pcs", 3],
+    ["Spanner one side ring and other side open 32", "pcs", 1],
+    ["Spanner one side ring and other side open 7/16", "pcs", 2],
+    ["Spanner one side ring and other side open 5/8", "pcs", 2],
+    ["Spanner one side ring and other side open 13/16", "pcs", 1],
+    ["Spanner one side ring and other side open 15", "pcs", 1],
+    ["Spanner one side ring and other side open 12", "pcs", 1],
+    ["Spanner one side ring and other side open 9/16", "pcs", 1],
+    ["Spanner one side ring and other side open 11", "pcs", 1],
+    ["Spanner one side ring and other side open 3/8", "pcs", 1],
+    ["Spanner one side ring and other side open 10", "pcs", 1],
+    ["PPR Welding", "pcs", 1],
+    ['Pipe wrench 36"', "pcs", 1],
+    ['Pipe wrench 12"', "pcs", 1],
+    ["Puller large", "pcs", 1],
+    ["Puller small", "pcs", 1]
+];
+
+function dailySafe(value) {
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+
+// 1. BACKUP POWER AND WATER SYSTEMS
+
+function renderDailyBackupList() {
+
+    const container =
+        document.getElementById("dailyBackupReport");
+
+    if (!container) return;
+
+    let html = `
+        <table>
+            <thead>
+                <tr>
+                    <th>System / Equipment</th>
+                    <th>Run Hour</th>
+                    <th>Fuel</th>
+                    <th>Coolant</th>
+                    <th>Battery</th>
+                    <th>Salt</th>
+                    <th>Current Condition / Remarks</th>
+                </tr>
+            </thead>
+            <tbody>
+    `;
+
+    dailyEquipmentList.forEach((equipment, index) => {
+
+        html += `
+            <tr>
+                <td><b>${dailySafe(equipment)}</b></td>
+
+                <td>
+                    <input id="dailyRunHour${index}"
+                    placeholder="Reading"
+                    style="width:85px;">
+                </td>
+
+                <td>
+                    <select id="dailyFuel${index}">
+                        <option value="">Select</option>
+                        <option>OK</option>
+                        <option>Low</option>
+                        <option>Not OK</option>
+                        <option>N/A</option>
+                    </select>
+                </td>
+
+                <td>
+                    <select id="dailyCoolant${index}">
+                        <option value="">Select</option>
+                        <option>OK</option>
+                        <option>Low</option>
+                        <option>Not OK</option>
+                        <option>N/A</option>
+                    </select>
+                </td>
+
+                <td>
+                    <select id="dailyBattery${index}">
+                        <option value="">Select</option>
+                        <option>OK</option>
+                        <option>Low</option>
+                        <option>Not OK</option>
+                        <option>N/A</option>
+                    </select>
+                </td>
+
+                <td>
+                    <select id="dailySalt${index}">
+                        <option value="">Select</option>
+                        <option>OK</option>
+                        <option>Low</option>
+                        <option>Not OK</option>
+                        <option>N/A</option>
+                    </select>
+                </td>
+
+                <td>
+                    <input id="dailyEquipmentRemark${index}"
+                    placeholder="Condition / problem"
+                    style="min-width:150px;">
+                </td>
+            </tr>
+        `;
+    });
+
+    html += `</tbody></table>`;
+
+    container.innerHTML = html;
+}
+
+
+// 2. MAINTENANCE TOOLS AND MATERIALS
+
+function renderDailyToolsList() {
+
+    const container =
+        document.getElementById("dailyToolsReport");
+
+    if (!container) return;
+
+    let html = `
+        <table>
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Item of Tools</th>
+                    <th>UOM</th>
+                    <th>Required Qty</th>
+                    <th>Available Qty</th>
+                    <th>Availability</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+            <tbody>
+    `;
+
+    dailyToolList.forEach((item, index) => {
+
+        html += `
+            <tr>
+                <td>${index + 1}</td>
+
+                <td>${dailySafe(item[0])}</td>
+
+                <td>${item[1]}</td>
+
+                <td>${item[2]}</td>
+
+                <td>
+                    <input type="number"
+                    id="dailyToolQty${index}"
+                    min="0" value="${item[2]}"
+                    style="width:65px;">
+                </td>
+
+                <td>
+                    <select id="dailyToolStatus${index}">
+                        <option value="">Select</option>
+                        <option>Available</option>
+                        <option>Partially Available</option>
+                        <option>Not Available</option>
+                        <option>Under Repair</option>
+                    </select>
+                </td>
+
+                <td>
+                    <input id="dailyToolRemark${index}"
+                    placeholder="Remarks"
+                    style="min-width:110px;">
+                </td>
+            </tr>
+        `;
+    });
+
+    html += `</tbody></table>`;
+
+    container.innerHTML = html;
+}
+
+
+// 3. SHIFT MANAGEMENT
+
+
+function renderDailyShiftList() {
+
+    const container =
+        document.getElementById("dailyShiftReport");
+
+    if (!container) return;
+
+    const shifts = [
+        "Morning Shift",
+        "Afternoon Shift",
+        "Night Shift"
+    ];
+
+    let html = `
+        <table>
+            <thead>
+                <tr>
+                    <th>Shift</th>
+                    <th>Responsible Technician</th>
+                    <th>Shift Status</th>
+                    <th>Daily Maintenance Work Report</th>
+                    <th>Checked By</th>
+                    <th>Checking Status</th>
+                </tr>
+            </thead>
+            <tbody>
+    `;
+
+    shifts.forEach((shift, index) => {
+
+        html += `
+            <tr>
+                <td><b>${shift}</b></td>
+
+                <td>
+                    <input
+                        id="dailyShiftPerson${index}"
+                        placeholder="Technician name">
+                </td>
+
+                <td>
+                    <select id="dailyShiftStatus${index}">
+                        <option value="">Select</option>
+                        <option>Completed</option>
+                        <option>Ongoing</option>
+                        <option>Pending</option>
+                        <option>Problem Reported</option>
+                    </select>
+                </td>
+
+                <td>
+                    <textarea
+                        id="dailyShiftRemark${index}"
+                        rows="4"
+                        placeholder="Write maintenance activities, faults, repairs, machine condition and pending work"
+                        style="min-width:220px;">
+                    </textarea>
+                </td>
+
+                <td>
+                    <input
+                        id="dailyShiftCheckedBy${index}"
+                        placeholder="Name of checker">
+                </td>
+
+                <td>
+                    <select id="dailyShiftCheckStatus${index}">
+                        <option value="">Select</option>
+                        <option>Pending</option>
+                        <option>Checked</option>
+                        <option>Approved</option>
+                        <option>Correction Required</option>
+                    </select>
+                </td>
+            </tr>
+        `;
+
+    });
+
+    html += `
+            </tbody>
+        </table>
+    `;
+
+    container.innerHTML = html;
+}
+
+
+
+// 4. INCUBATOR MACHINE INSPECTION
+
+function renderDailyIncubatorList() {
+
+    const container =
+        document.getElementById("dailyIncubatorManual");
+
+    if (!container) return;
+
+    const machines = [
+        "Chick Master Setter",
+        "Petersime Setter",
+        "Chick Master Hatcher",
+        "Petersime Hatcher"
+    ];
+
+    let html = `
+        <table>
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Machine Item</th>
+                    <th>Machine Number</th>
+                    <th>Status</th>
+                    <th>Current Condition / Description</th>
+                </tr>
+            </thead>
+            <tbody>
+    `;
+
+    machines.forEach((machine, index) => {
+
+        html += `
+            <tr>
+                <td>${index + 1}</td>
+
+                <td>${machine}</td>
+
+                <td>
+                    <input id="dailyIncMachine${index}"
+                    placeholder="Machine No.">
+                </td>
+
+                <td>
+                    <select id="dailyIncStatus${index}">
+                        <option value="">Select</option>
+                        <option>Normal</option>
+                        <option>Abnormal</option>
+                        <option>Under Maintenance</option>
+                        <option>Stopped</option>
+                    </select>
+                </td>
+
+                <td>
+                    <input id="dailyIncRemark${index}"
+                    placeholder="Current condition"
+                    style="min-width:160px;">
+                </td>
+            </tr>
+        `;
+    });
+
+    html += `</tbody></table>`;
+
+    container.innerHTML = html;
+}
+
+
+// 5. TECHNICIAN TASK ASSIGNMENT
+
+function addDailyTechnicianRow() {
+
+    const container =
+        document.getElementById("dailyTaskManual");
+
+    if (!container) return;
+
+    const index =
+        container.querySelectorAll("tbody tr").length;
+
+    if (index >= 30) {
+        alert("Maximum 30 technician records.");
+        return;
+    }
+
+    const row = container.querySelector("tbody");
+
+    row.insertAdjacentHTML("beforeend", `
+        <tr>
+            <td>${index + 1}</td>
+
+            <td>
+                <input placeholder="Technician name">
+            </td>
+
+            <td>
+                <input placeholder="Assigned task">
+            </td>
+
+            <td>
+                <select>
+                    <option value="">Select</option>
+                    <option>Not Started</option>
+                    <option>In Progress</option>
+                    <option>Completed</option>
+                    <option>Pending</option>
+                </select>
+            </td>
+
+            <td>
+                <input placeholder="Progress / Remarks">
+            </td>
+        </tr>
+    `);
+}
+
+function renderDailyTechnicianList() {
+
+    const container =
+        document.getElementById("dailyTaskManual");
+
+    if (!container) return;
+
+    container.innerHTML = `
+        <table>
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Name of Technician</th>
+                    <th>Task Type / Assigned Task</th>
+                    <th>Task Progress</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    `;
+
+    for (let i = 0; i < 5; i++) {
+        addDailyTechnicianRow();
+    }
+}
+
+
+// 6. SAFETY AND BIOSECURITY
+
+function addDailySafetyRow() {
+
+    const container =
+        document.getElementById("dailySafetyReport");
+
+    if (!container) return;
+
+    const tbody = container.querySelector("tbody");
+
+    const index = tbody.rows.length;
+
+    if (index >= 30) {
+        alert("Maximum 30 safety records.");
+        return;
+    }
+
+    tbody.insertAdjacentHTML("beforeend", `
+        <tr>
+            <td>${index + 1}</td>
+
+            <td>
+                <input placeholder="Technician name">
+            </td>
+
+            <td>
+                <select>
+                    <option value="">Select violation</option>
+                    <option>Did not wear PPE</option>
+                    <option>Did not respect biosecurity</option>
+                    <option>Both</option>
+                    <option>Other</option>
+                </select>
+            </td>
+
+            <td>
+                <input placeholder="Reason why requirements were not followed">
+            </td>
+
+            <td>
+                <input placeholder="Corrective action">
+            </td>
+        </tr>
+    `);
+}
+
+function renderDailySafetyList() {
+
+    const container =
+        document.getElementById("dailySafetyReport");
+
+    if (!container) return;
+
+    container.innerHTML = `
+        <table>
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Name of Technician</th>
+                    <th>Safety / Biosecurity Violation</th>
+                    <th>Reason</th>
+                    <th>Corrective Action</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    `;
+
+    for (let i = 0; i < 3; i++) {
+        addDailySafetyRow();
+    }
+}
+
+
+
+function initializeDailyReportForm() {
+
+    renderDailyBackupList();
+
+    renderDailyToolsList();
+
+    renderDailyShiftList();
+
+    renderDailyIncubatorList();
+
+    renderDailyTechnicianList();
+
+    renderDailySafetyList();
+
+    setDailyReportDate();
+
+    // AUTOMATIC WEEK NUMBER
+    updateDailyWeekNumber();
+
+}
+
+function generateDailyMaintenanceReport() {
+
+    const date =
+        document.getElementById("dailyReportDate").value;
+
+    if (!date) {
+        alert("Please select report date.");
+        return;
+    }
+
+    updateDailyWeekNumber();
+
+    const missing = [];
+
+    for (let i = 0; i < 3; i++) {
+
+        const shiftNames = [
+            "Morning",
+            "Afternoon",
+            "Night"
+        ];
+
+        const person =
+            document.getElementById(
+                "dailyShiftPerson" + i
+            ).value.trim();
+
+        const status =
+            document.getElementById(
+                "dailyShiftStatus" + i
+            ).value;
+
+        const report =
+            document.getElementById(
+                "dailyShiftRemark" + i
+            ).value.trim();
+
+        const checkedBy =
+            document.getElementById(
+                "dailyShiftCheckedBy" + i
+            ).value.trim();
+
+        const checkStatus =
+            document.getElementById(
+                "dailyShiftCheckStatus" + i
+            ).value;
+
+        if (!person) missing.push(shiftNames[i] + ": technician name");
+        if (!status) missing.push(shiftNames[i] + ": shift status");
+        if (!report) missing.push(shiftNames[i] + ": maintenance report");
+        if (!checkedBy) missing.push(shiftNames[i] + ": checked by");
+        if (!checkStatus) missing.push(shiftNames[i] + ": checking status");
+    }
+
+    if (missing.length > 0) {
+
+        alert(
+            "Please complete the shift reports:\n\n" +
+            missing.join("\n")
+        );
 
         return;
     }
 
-    // Verify active account before opening application
-    await showApp();
-});
+    document.getElementById("dailyReportMessage").innerHTML =
+        "<strong>REPORT CHECK COMPLETED</strong><br>" +
+        "Date: " + dailySafe(date) + "<br>" +
+        "Week No: " +
+        dailySafe(document.getElementById("dailyReportWeek").value);
+
+    alert("Daily report checking completed successfully. You can now save and print.");
+}
+// AUTOMATIC WEEK NUMBER
+
+function updateDailyWeekNumber() {
+
+    const dateValue =
+        document.getElementById("dailyReportDate").value;
+
+    const weekInput =
+        document.getElementById("dailyReportWeek");
+
+    if (!dateValue || !weekInput) return;
+
+    const date = new Date(dateValue + "T12:00:00");
+
+    // ISO week number (Monday to Sunday)
+    const day = date.getDay() || 7;
+
+    date.setDate(date.getDate() + 4 - day);
+
+    const yearStart =
+        new Date(date.getFullYear(), 0, 1);
+
+    const week = Math.ceil(
+        (((date - yearStart) / 86400000) + 1) / 7
+    );
+
+    weekInput.value = week;
+}
+
+// ======================================
+// SAVE AGP DAILY MAINTENANCE REPORT
+// ======================================
+
+function collectDailyReportData() {
+
+    const section =
+        document.getElementById("dailyReportSection");
+
+    const controls = section.querySelectorAll(
+        "input, select, textarea"
+    );
+
+    return Array.from(controls).map(control => ({
+        id: control.id || "",
+        value: control.type === "checkbox"
+            ? control.checked
+            : control.value
+    }));
+}
+
+
+async function saveDailyMaintenanceReport() {
+
+    const date =
+        document.getElementById("dailyReportDate").value;
+
+    const week =
+        Number(document.getElementById("dailyReportWeek").value);
+
+    const message =
+        document.getElementById("dailyReportMessage");
+
+    if (!date || !week) {
+        alert("Please select a valid report date.");
+        return;
+    }
+
+    const { data: userData, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !userData.user) {
+        alert("Please log in again.");
+        return;
+    }
+
+    const { data: profile, error: profileError } =
+        await supabaseClient
+            .from("profiles")
+            .select("full_name, role, active")
+            .eq("id", userData.user.id)
+            .single();
+
+    if (
+        profileError ||
+        !profile ||
+        profile.active !== true ||
+        !["supervisor", "manager", "admin"]
+            .includes(String(profile.role).toLowerCase())
+    ) {
+        alert("You are not authorized to save this report.");
+        return;
+    }
+
+    const reportData = collectDailyReportData();
+
+    const { error } = await supabaseClient
+        .from("daily_maintenance_reports")
+        .upsert({
+            report_date: date,
+            week_number: week,
+            prepared_by: profile.full_name,
+            report_data: reportData,
+            updated_at: new Date().toISOString()
+        }, {
+            onConflict: "report_date"
+        });
+
+    if (error) {
+
+        console.error("Daily report save error:", error);
+
+        message.textContent =
+            "Report saving failed: " + error.message;
+
+        alert(message.textContent);
+
+        return;
+    }
+
+    message.innerHTML =
+        "Report saved successfully for " + date +
+        " - Week " + week;
+
+    alert("Daily maintenance report saved successfully.");
+}
+
+
+// ======================================
+// LOAD SAVED DAILY REPORT
+// ======================================
+
+async function loadSavedDailyMaintenanceReport() {
+
+    const date =
+        document.getElementById("dailyReportDate").value;
+
+    if (!date) {
+        alert("Select the report date first.");
+        return;
+    }
+
+    const { data, error } = await supabaseClient
+        .from("daily_maintenance_reports")
+        .select("*")
+        .eq("report_date", date)
+        .maybeSingle();
+
+    if (error) {
+        alert("Could not load report: " + error.message);
+        return;
+    }
+
+    if (!data) {
+        alert("No saved report found for " + date);
+        return;
+    }
+
+    // Rebuild the forms before restoring saved values
+    initializeDailyReportForm();
+
+    const section =
+        document.getElementById("dailyReportSection");
+
+    const controls = Array.from(
+        section.querySelectorAll("input, select, textarea")
+    );
+
+    (data.report_data || []).forEach(saved => {
+
+        const control = saved.id
+            ? controls.find(item => item.id === saved.id)
+            : null;
+
+        if (!control) return;
+
+        if (control.type === "checkbox") {
+            control.checked = saved.value;
+        } else {
+            control.value = saved.value;
+        }
+
+    });
+
+    document.getElementById("dailyReportDate").value =
+        data.report_date;
+
+    document.getElementById("dailyReportWeek").value =
+        data.week_number;
+
+    updateDailyWeekNumber();
+
+    document.getElementById("dailyReportMessage").textContent =
+        "Saved report loaded: " + data.report_date;
+
+    alert("Saved daily report loaded successfully.");
+}
 
 </script>
 </div>
